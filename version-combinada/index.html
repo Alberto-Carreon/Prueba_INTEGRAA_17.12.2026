@@ -1,0 +1,1912 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INTEGRAA · Registro de actividades de tutoría</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#182e49;font:15px/1.55 system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #d9e1ed;border-radius:9px;padding:10px 14px;max-width:100%}
+button{cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:9px;justify-content:center}
+button:hover,button:focus-visible{outline:3px solid #82b1fa80}
+.primary{background:#2256c7;color:white;border-color:transparent}
+.link{border:0;background:none;color:#234fa9;padding:7px}
+.row,header,.between,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between,header{justify-content:space-between}
+.controls{margin:16px 0}
+.ico{width:20px;height:20px;flex:none}
+aside{position:fixed;inset:0 auto 0 0;width:264px;padding:25px 16px;overflow:auto;background:#112b48;color:white;z-index:3}
+aside button,.listing button{width:100%;justify-content:start;text-align:left;padding:12px;line-height:1.4}
+aside button{background:none;color:#dce7fc;border:none;margin:1px 0;font-weight:500}
+aside .current,aside button:hover{background:#264970;color:white;outline:none}
+aside .current{box-shadow:inset 3px 0 #efbf68}
+aside button span{font-size:11px;color:#adcaef;min-width:34px}
+.brand{display:flex;align-items:center;font-weight:800;font-size:23px;letter-spacing:1px;gap:12px;margin:3px 10px}
+.brand svg{width:35px;height:35px;color:#f5c46c}
+.cap,aside small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+aside small{color:#9fb6d6;margin:24px 12px 9px}
+main{margin-left:264px}
+header{background:white;padding:15px 4%;border-bottom:1px solid #dee5f0}
+article{width:92%;max-width:1320px;margin:26px auto 80px}
+h1,h2,h3,p{margin:0 0 13px}
+h1{font-size:clamp(25px,2.2vw,34px);line-height:1.2;letter-spacing:-1px}
+h2{font-size:20px;letter-spacing:-.45px}
+h3{font-size:16px}
+.muted,small{color:#536783;font-size:13px}
+.pill,.tag,.warn{display:inline-block;font-size:12px;border-radius:7px;font-weight:650;background:#e7efff;color:#214f9e;padding:4px 9px}
+.tag{color:#116a59;background:#dbf5ec}
+.warn{background:#fff0d0;color:#814c09}
+.box,dialog{border:1px solid #e0e6f0;background:white;padding:22px;border-radius:16px;box-shadow:0 2px 5px #0b224004;margin:0 0 18px;min-width:0}
+dialog{width:min(700px,94vw);margin:auto;color:inherit;max-height:90dvh}
+dialog::backdrop{background:#0b1e3a99}
+.banner{background:linear-gradient(105deg,#163866,#2957a0);color:white;position:relative;overflow:hidden;padding:27px 30px;border:none}
+.banner .cap{color:#f5cf83;margin-bottom:12px}
+.banner div{position:relative;width:65%}
+.art{width:39%;position:absolute;bottom:0;right:0}
+.stats,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric{display:flex;align-items:center;gap:14px}
+.metric b{font-size:28px;display:block}
+.square{display:inline-grid;place-items:center;background:#e4edff;color:#305fc4;border-radius:12px;width:44px;height:44px;flex:none}
+.metric:nth-child(2) .square{background:#def6ed;color:#097869}
+.metric:nth-child(3) .square{background:#fff0d3;color:#a56712}
+.guide{background:#eaf1ff;border-color:#ceddf7}
+.guide p{margin-top:12px}
+.listing button{border:none;border-bottom:1px solid #e5eaf2;border-radius:0}
+.listing button div{flex:1}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+td,th{padding:13px 12px;border-bottom:1px solid #e7ecf4;min-width:70px}
+th{font-size:12px;background:#f4f7fb;color:#546583}
+td button{white-space:nowrap}
+.bar{height:9px;border-radius:20px;overflow:hidden;background:#e4ebf5;min-width:80px}
+.bar div{height:100%;background:#346ada;border-radius:20px}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));margin:15px 0}
+label{font-weight:600;display:block;font-size:13px}
+label input:not([type=checkbox]),label select,textarea{display:block;margin-top:5px;width:100%;font-weight:400}
+details{margin:16px 0}
+summary{cursor:pointer;color:#2250a3;font-weight:600}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.mobile{display:none}
+#tip,#toast{position:fixed;z-index:20;pointer-events:none;max-width:min(380px,93vw);font-size:13px;padding:14px 18px;border-radius:10px;background:#102845;color:white;box-shadow:0 6px 22px #0002}
+#toast{bottom:20px;left:50%;transform:translateX(-50%)}
+.login{width:min(94%,960px);margin:6vh auto}
+.login .brand{margin-bottom:20px}
+.login .listing{max-height:60vh;overflow:auto}
+.login label{margin:18px 0}
+
+@media(max-width:1050px){.stats{gap:8px}
+.metric{padding:13px}
+.metric .square{display:none}
+.grid{grid-template-columns:1fr}
+}
+
+@media(max-width:800px){aside{display:none;top:76px}
+aside.open{display:block}
+main{margin:0}
+.mobile{display:flex}
+header{gap:4px}
+header .muted,.art{display:none}
+.banner div{width:100%}
+.box{padding:16px}
+.stats{grid-template-columns:1fr}
+.metric{margin:0}
+.metric b{font-size:22px}
+.metric .square{display:grid}
+.stats{margin-bottom:16px}
+.metric>div{display:flex;align-items:center;gap:15px}
+header button{font-size:12px;padding:5px}
+}
+
+@media print{body:has(dialog[open]) #app{display:none}
+dialog[open]{position:static;max-height:none}
+aside,header,button,.controls,.fields,.guide,details,.noprint,#toast,#tip,.banner{display:none!important}
+main,article{margin:0;width:100%}
+.box{border:0;padding:0}
+.scroll{overflow:visible}
+td,th{font-size:10px;padding:5px}
+body{background:white}
+}
+
+</style></head>
+<body><div id="app"></div><dialog id="modal"></dialog><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<script>
+// Historias del DOCX. Cada ficha contiene título, estado, texto documental y guía.
+// Los índices superiores a 200 son internos para fichas sin número oficial.
+// Fuente única: Roles_y_Casos_de_Uso_Final_14_Roles_UAEMex.docx
+const roles = [null, ["Director(a) (Dirección de Acompañamiento Estudiantil)", "Rol único a nivel institucional; administrador principal, autoridad de cierre semestral y supervisión de evidencias, mentorías y asesorías.", "Implicaciones clave para la base de datos:", "Periodos académicos / semestres: Entidad que acota el catálogo de actividades y puntajes vigentes por ciclo para preservar trazabilidad histórica.", "Catálogo de Unidades de Aprendizaje y atributos demográficos: Incorporación de género en Perfil_Tutorado y catálogo normalizado de Unidades_Aprendizaje vinculadas a tutorías, mentorías y asesorías.", "Bitácora de Notificaciones Correctivas, Evidencias y Cierre: Registro de notificaciones emitidas, repositorio histórico de reportes y compuerta de validación definitiva (validacion_final_director)."], ["Administrador de tutoría a nivel institucional (Coordinador Institucional DAE)", "Rol de seguimiento operativo, configuración de periodos, control de calidad, validación documental y evaluación institucional a nivel universidad.", "Implicaciones clave para la base de datos:", "Calendario operativo y Resultados Académicos (Resultado_Academico_Tutorado): Controla fechas límite por factor/etapa y relaciona tutorado_id, periodo_id, espacio_academico_id, unidad_aprendizaje_id y estatus.", "Módulo de Encuesta de Satisfacción y Recursos: Controla vigencia de aplicación, agregación de resultados por espacio académico y publicación de materiales por rol.", "Motor de Alertas Institucionales y Cálculo de Calidad (≥98%): Calcula dinámicamente el porcentaje de tutorados asignados por espacio y registra notificaciones enviadas."], ["Administrador del sistema (Soporte Técnico / UTICS-DTICS / Servicios Escolares)", "Rol técnico-operativo encargado de parámetros de conexión, cargas masivas desde Servicios Escolares, tramos de control, depuración, respaldos y soporte, sin acceso a contraseñas.", "Implicaciones clave para la base de datos:", "Separación de credenciales y perfil: Desacoplamiento estricto entre datos de perfil y autenticación vía Directorio Activo (LDAP) para garantizar privacidad.", "Campos atómicos indexados y baja lógica: Búsqueda rápida por apellidos, nombre, correo, adscripción y número de cuenta; uso de baja lógica para preservar integridad referencial.", "Bitácora de Auditoría, Respaldos y Tramos de Control: Registra purgas, respaldos totales, exportaciones selectivas y sincronizaciones automatizadas (inicio, semana 4 y semana 16)."], ["Director Espacio Académico", "Rol directivo de consulta, análisis gráfico y supervisión de evidencias restringido exclusivamente a su plantel o facultad.", "Implicaciones clave para la base de datos:", "Aislamiento por Espacio Académico (Row-Level Security): Filtrado obligatorio por espacio_academico_id del directivo con permisos de solo lectura (SELECT).", "Vistas analíticas indexadas: Consultas agregadas por (espacio_academico_id, periodo_id, licenciatura_id) para alimentar gráficas y exportaciones."], ["Coordinador de tutoría (Coordinador de Espacio Académico)", "Rol operativo de gestión por espacio académico con casos de uso desagregados; cuenta con capacidad de doble rol (Coordinador y Tutor).", "Implicaciones clave para la base de datos:", "Relación Muchos-a-Muchos Usuario-Roles (Usuario_Roles): Soporta doble rol (Coordinador y Tutor) y asignación/baja del rol Asesor_Disciplinar a docentes del EA sin duplicar cuentas.", "Tabla transaccional Asignacion_Tutor_Tutorado contextualizada: Vincula tutor_id, tutorado_id, espacio_academico_id y periodo_id; alimenta el indicador de tutorados sin asignar y el límite de 3 cambios aprobados.", "Trazabilidad de Evidencias, Validación de Asesorías y Correcciones: Control de validación contra plan de trabajo, validación de atenciones de asesores disciplinares, canalizaciones internas y tabla Solicitud_Correccion_Datos."], ["Coordinador de Programa Educativo (Solo Nivel Superior)", "Rol de supervisión académica restringido exclusivamente a su licenciatura dentro de espacios académicos de Nivel Superior.", "Implicaciones clave para la base de datos:", "Restricción por Nivel Superior y Licenciatura (Adscripcion_Coordinador_PE): Exige que nivel_educativo == 'Nivel Superior' y filtra todas las consultas por espacio_academico_id y licenciatura_id.", "Cálculo de porcentaje de actividades realizadas por tutorado: Cruza las actividades programadas en el plan del tutor de esa licenciatura contra Asistencia_Actividad."], ["Tutor", "Rol operativo de planeación, diagnóstico, atención tutorial, canalización y validación; puede estar adscrito a más de un espacio académico simultáneamente.", "Implicaciones clave para la base de datos:", "Adscripción Múltiple (Adscripcion_Tutor): Relación N:M entre usuario_id y espacio_academico_id (con tipo_contratacion y licenciatura_id independientes por espacio).", "Compuerta de revisión e historial por Espacio Académico: Banderas de revisión por tutorado (trayectoria, socioeconómico, EXANI), emisión de Reporte_Atencion_Tutorial y contexto espacio_academico_id en planes, horarios y actividades.", "Visibilidad de oferta de Mentoría y Asesoría Disciplinar: Consultas de lectura sobre Horario_Mentoria y Horario_Asesoria_Disciplinar filtradas por espacio académico y Unidad de Aprendizaje."], ["Tutorado", "Rol estudiantil; puede estar inscrito/adscrito a más de un espacio académico o plan de estudios simultáneamente.", "Implicaciones clave para la base de datos:", "Adscripción Múltiple (Adscripcion_Tutorado): Permite inscripción simultánea en más de un espacio académico o plan de estudios con condicion_riesgo independiente.", "Flujo secuencial de Onboarding, Postulación y Carnet: Banderas requiere_cambio_password y planificador_tiempo_completado; bandera de interés para postulación a Persona mentora y compuerta de evaluación para carnet QR.", "Directorio Institucional y Evaluaciones de Asesoría: Almacena contactos del EA y registra encuestas de satisfacción sobre tutorías, mentorías y asesorías disciplinares."], ["Usuario de Dependencia", "Personal de dependencias externas de la UAEMéx o instancias vinculadas habilitado con correo institucional para atender canalizaciones.", "Implicaciones clave para la base de datos:", "Catálogo de dependencias externas (Dependencia): Vinculación de correo institucional validado en LDAP; bloqueo de desactivación si existen canalizaciones pendientes de atención.", "Trazabilidad de atención: Registro de fecha_atencion, respuesta y disparador de notificaciones al concluir la canalización."], ["Auditor(a)", "Perfil de fiscalización y control interno con acceso de solo lectura para verificar el cumplimiento normativo y el respaldo documental.", "Implicaciones clave para la base de datos:", "Integridad y solo lectura: Permisos estrictos de consulta (SELECT) sobre vistas consolidadas de evidencias, validaciones y reportes sin capacidad de modificación.", "Verificación de disponibilidad de ligas: Control de estado para identificar y marcar enlaces externos rotos como 'evidencia no disponible'."], ["Persona encargada del programa de personas mentoras (Nivel institucional)", "Rol institucional responsable de captar aspirantes, validar expedientes para habilitar consulta, validar atenciones en segundo nivel, dar de baja y emitir constancias.", "Implicaciones clave para la base de datos:", "Entidades Persona_Mentora y Postulacion_Mentoria: Controla flujo de estados del expediente (Postulada -> En revisión -> Validada/Activa | Rechazada | Inactiva), habilitando visibilidad solo en estado Validada/Activa.", "Validación secuencial de Atencion_Mentoria: Registra validacion_ea (fecha, usuario) y validacion_institucional (fecha, usuario) como compuerta obligatoria para Constancia_Mentoria."], ["Persona encargada del programa de personas mentoras (Espacio Académico)", "Rol operativo a nivel Espacio Académico encargado del seguimiento local de personas mentoras, revisión de evidencias de capacitación, validación de primer nivel y descarga de su constancia.", "Implicaciones clave para la base de datos:", "Aislamiento por Espacio Académico (espacio_academico_id): Todas las búsquedas, revisiones documentales y validaciones de primer nivel quedan restringidas al Espacio Académico de adscripción.", "Clasificación por Unidad de Aprendizaje y evidencias: Vincula Atencion_Mentoria con unidad_aprendizaje_id y almacena listas de asistencia, evidencias de capacitación (Evidencia_Mentoria) y constancia del responsable EA."], ["Persona mentora", "Estudiante participante en mentoría entre pares que solicita su registro, carga documentación y capacitación, oferta horarios/unidades, registra atenciones y descarga su constancia.", "Implicaciones clave para la base de datos:", "Expediente de postulación y capacitación (Postulacion_Mentoria / Evidencia_Mentoria): Almacena trayectoria, carta compromiso, formato de solicitud y evidencias de capacitación asociadas a persona_mentora_id.", "Validación de matrícula del EA en atenciones (Atencion_Mentoria): Verifica que numero_cuenta pertenezca a estudiante vigente del espacio_academico_id antes de guardar la atención y su lista de asistencia."], ["Asesor disciplinar", "Docente habilitado en su Espacio Académico para brindar asesorías disciplinares en Unidades de Aprendizaje específicas, registrar horarios, documentar atenciones y descargar su constancia.", "Implicaciones clave para la base de datos:", "Oferta de asesoría disciplinar (Horario_Asesoria_Disciplinar y Asesor_Unidad_Aprendizaje): Vincula asesor_disciplinar_id con horarios y Unidades de Aprendizaje asignadas por espacio_academico_id.", "Validación de matrícula del EA en atenciones (Atencion_Asesoria_Disciplinar): Verifica que cada numero_cuenta corresponda a un estudiante vigente del espacio_academico_id y resguarda la lista de asistencia para validación del Coordinador."]],
+  cu = [null, {
+    "id": "CU-01",
+    "name": "Gestionar catálogo semestral de actividades y puntajes",
+    "role": 1,
+    "source": "Crea, edita, activa o desactiva las actividades de tutoría válidas para un periodo/semestre específico y asigna o modifica el puntaje correspondiente a cada actividad.",
+    "guide": "Crea, edita, activa o desactiva las actividades de tutoría válidas para un periodo/semestre específico y asigna o modifica el puntaje correspondiente a cada actividad.",
+    "refs": "CU-01"
+  }, {
+    "id": "CU-02",
+    "name": "Administrar cuentas de usuario y modificar roles",
+    "role": 1,
+    "source": "Registra nuevos usuarios, actualiza sus datos generales, reasigna su rol dentro del sistema o da de baja/desactiva cuentas.",
+    "guide": "Registra nuevos usuarios, actualiza sus datos generales, reasigna su rol dentro del sistema o da de baja/desactiva cuentas. Rol único a nivel institucional, administrador principal, autoridad de cierre semestral y supervisión de evidencias, mentorías y asesorías.",
+    "refs": "CU-02"
+  }, {
+    "id": "CU-03",
+    "name": "Consultar y filtrar tablero institucional de seguimiento",
+    "role": 1,
+    "source": "Visualiza métricas agregadas y registros de toda la población universitaria con filtros combinables por espacio académico, nivel educativo (NMS/NS), tipo de contratación, condición de riesgo, género y unidades de aprendizaje asesoradas.",
+    "guide": "Visualiza métricas agregadas y registros de toda la población universitaria con filtros combinables por espacio académico, nivel educativo (NMS/NS), tipo de contratación, condición de riesgo, género y unidades de aprendizaje asesoradas.",
+    "refs": "CU-03"
+  }, {
+    "id": "CU-04",
+    "name": "Supervisar cumplimiento por espacio y emitir notificaciones correctivas",
+    "role": 1,
+    "source": "Revisa el trabajo realizado por espacio académico (planes de trabajo, actividades de tutores y de tutorados) y, ante bajos porcentajes de cumplimiento, notifica a los coordinadores para acciones correctivas.",
+    "guide": "Revisa el trabajo realizado por espacio académico (planes de trabajo, actividades de tutores y de tutorados) y, ante bajos porcentajes de cumplimiento, notifica a los coordinadores para acciones correctivas.",
+    "refs": "CU-04"
+  }, {
+    "id": "CU-05",
+    "name": "Validar cierre semestral del trabajo tutorial y asignar puntajes",
+    "role": 1,
+    "source": "Al concluir el semestre, ingresa al sistema para validar de manera definitiva el trabajo realizado por los tutores y autorizar la asignación del puntaje correspondiente.",
+    "guide": "Al concluir el semestre, ingresa al sistema para validar de manera definitiva el trabajo realizado por los tutores y autorizar la asignación del puntaje correspondiente.",
+    "refs": "CU-05"
+  }, {
+    "id": "CU-06",
+    "name": "Consultar constancias de actualización de tutores y descargar informe",
+    "role": 1,
+    "source": "Consulta las constancias de cursos de actualización subidas por todos los tutores de la universidad y descarga un informe institucional consolidado.",
+    "guide": "Consulta las constancias de cursos de actualización subidas por todos los tutores de la universidad y descarga un informe institucional consolidado.",
+    "refs": "CU-06"
+  }, {
+    "id": "CU-07",
+    "name": "Consultar y generar Reporte Final de Evidencias e historial",
+    "role": 1,
+    "source": "Filtra por periodo, espacio académico, tutor, tutorado, tipo y estado de validación para consultar, exportar (PDF/Excel) y resguardar en historial el reporte consolidado de evidencias (HUXX).",
+    "guide": "Filtra por periodo, espacio académico, tutor, tutorado, tipo y estado de validación para consultar, exportar (PDF/Excel) y resguardar en historial el reporte consolidado de evidencias.",
+    "refs": "CU-07 · HUXX"
+  }, {
+    "id": "CU-08",
+    "name": "Consultar reportes e indicadores de Mentoría y Asesoría Disciplinar",
+    "role": 1,
+    "source": "Visualiza y exporta métricas institucionales consolidadas de atenciones brindadas por Personas mentoras y Asesores disciplinares, cobertura por Unidad de Aprendizaje y constancias emitidas.",
+    "guide": "Visualiza y exporta métricas institucionales consolidadas de atenciones brindadas por Personas mentoras y Asesores disciplinares, cobertura por Unidad de Aprendizaje y constancias emitidas.",
+    "refs": "CU-08"
+  }, {
+    "id": "CU-09",
+    "name": "Capturar, consultar y modificar periodos de tutoría",
+    "role": 2,
+    "source": "Registra nuevos periodos con fechas límite por etapa y factor (HU3), consulta su historial de vigencia (HU4) y modifica datos o estado (Inactivo, Activo, Cerrado) (HU5).",
+    "guide": "Registra nuevos periodos con fechas límite por etapa y factor, consulta su historial de vigencia y modifica datos o estado (Inactivo, Activo, Cerrado).",
+    "refs": "CU-09 · HU3 · HU4 · HU5"
+  }, {
+    "id": "CU-10",
+    "name": "Registrar y gestionar Coordinadores de Espacio Académico",
+    "role": 2,
+    "source": "Da de alta a los coordinadores designados por cada Espacio Académico validando vigencia en DRH y administra su estatus activo o inactivo (HU6).",
+    "guide": "Da de alta a los coordinadores designados por cada Espacio Académico validando vigencia en DRH y administra su estatus activo o inactivo.",
+    "refs": "CU-10 · HU6"
+  }, {
+    "id": "CU-11",
+    "name": "Administrar catálogo de dependencias externas",
+    "role": 2,
+    "source": "Registra dependencias externas validadas en LDAP institucional, las activa o desactiva y consulta el listado unificado de dependencias internas y externas (HU127).",
+    "guide": "Registra dependencias externas validadas en LDAP institucional, las activa o desactiva y consulta el listado unificado de dependencias internas y externas.",
+    "refs": "CU-11 · HU127"
+  }, {
+    "id": "CU-12",
+    "name": "Monitorear avance de Planes de Trabajo, actividades y Reportes Finales",
+    "role": 2,
+    "source": "Revisa el grado de avance en el registro de planes de trabajo, actividades y reportes finales de coordinadores y tutores por espacio académico, notificando cuando haga falta.",
+    "guide": "Revisa el grado de avance en el registro de planes de trabajo, actividades y reportes finales de coordinadores y tutores por espacio académico, notificando cuando haga falta.",
+    "refs": "CU-12"
+  }, {
+    "id": "CU-13",
+    "name": "Enviar notificaciones institucionales de inicio y cierre de periodo",
+    "role": 2,
+    "source": "Envía correos de inicio de periodo y recordatorios con semáforo a coordinadores (HU7), así como notificaciones automáticas de cierre y actividades pendientes (HU82).",
+    "guide": "Envía correos de inicio de periodo y recordatorios con semáforo a coordinadores, así como notificaciones automáticas de cierre y actividades pendientes.",
+    "refs": "CU-13 · HU7 · HU82"
+  }, {
+    "id": "CU-14",
+    "name": "Revisar y validar planes de trabajo y reportes finales de EA",
+    "role": 2,
+    "source": "Revisa y valida los planes de trabajo de las coordinaciones con firma digitalizada (HU77) y los reportes finales de cierre emitidos por cada EA (HU79).",
+    "guide": "Revisa y valida los planes de trabajo de las coordinaciones con firma digitalizada y los reportes finales de cierre emitidos por cada EA.",
+    "refs": "CU-14 · HU77 · HU79"
+  }, {
+    "id": "CU-15",
+    "name": "Generar y notificar informe de Unidades de Aprendizaje acreditadas",
+    "role": 2,
+    "source": "Genera y notifica a los coordinadores de tutoría el informe de unidades de aprendizaje acreditadas y no acreditadas, desagregado por espacio académico.",
+    "guide": "Genera y notifica a los coordinadores de tutoría el informe de unidades de aprendizaje acreditadas y no acreditadas, desagregado por espacio académico.",
+    "refs": "CU-15"
+  }, {
+    "id": "CU-16",
+    "name": "Administrar recursos por perfil y ejecutar Encuesta de Satisfacción",
+    "role": 2,
+    "source": "Sube o actualiza recursos por perfil (HU102), configura, activa y ejecuta la encuesta institucional de satisfacción por periodo (HU109) e informa resultados por espacio académico (HU80).",
+    "guide": "Sube o actualiza recursos por perfil, configura, activa y ejecuta la encuesta institucional de satisfacción por periodo e informa resultados por espacio académico.",
+    "refs": "CU-16 · HU102 · HU109 · HU80"
+  }, {
+    "id": "CU-17",
+    "name": "Evaluar cumplimiento del Objetivo de Calidad (≥98% asignación) y cobertura",
+    "role": 2,
+    "source": "Revisa por espacio académico que al menos el 98% de los tutorados estén asignados a un tutor, emite alertas de incumplimiento y genera reportes/gráficas de cobertura (HU99, HU100, HU103).",
+    "guide": "Revisa por espacio académico que al menos el 98% de los tutorados estén asignados a un tutor, emite alertas de incumplimiento y genera reportes/gráficas de cobertura.",
+    "refs": "CU-17 · HU99 · HU100 · HU103"
+  }, {
+    "id": "CU-18",
+    "name": "Resguardar evidencias institucionales y consultar bitácora",
+    "role": 2,
+    "source": "Registra y resguarda evidencias documentales institucionales (HU74) y consulta o exporta la bitácora de auditoría de movimientos críticos del sistema (HU40).",
+    "guide": "Registra y resguarda evidencias documentales institucionales y consulta o exporta la bitácora de auditoría de movimientos críticos del sistema. Rol de seguimiento operativo, configuración de periodos, control de calidad, validación documental y evaluación institucional a nivel universidad.",
+    "refs": "CU-18 · HU74 · HU40"
+  }, {
+    "id": "CU-19",
+    "name": "Generar reportes estadísticos, PRDI/POA y evaluación académica",
+    "role": 2,
+    "source": "Visualiza y exporta reportes estadísticos consolidados (HU68), reportes para PRDI/POA/acreditación (HU94) y evaluación académica integral con indicadores cuantitativos y cualitativos (HUXX).",
+    "guide": "Visualiza y exporta reportes estadísticos consolidados, reportes para PRDI/POA/acreditación y evaluación académica integral con indicadores cuantitativos y cualitativos. Rol de seguimiento operativo, configuración de periodos, control de calidad, validación documental y evaluación institucional a nivel universidad.",
+    "refs": "CU-19 · HU68 · HU94 · HUXX"
+  }, {
+    "id": "CU-20",
+    "name": "Consultar reportes consolidados de Mentoría y Asesoría Disciplinar",
+    "role": 2,
+    "source": "Consulta y exporta indicadores operativos de atenciones de Personas mentoras y Asesores disciplinares por Espacio Académico y Unidad de Aprendizaje.",
+    "guide": "Consulta y exporta indicadores operativos de atenciones de Personas mentoras y Asesores disciplinares por Espacio Académico y Unidad de Aprendizaje.",
+    "refs": "CU-20"
+  }, {
+    "id": "CU-21",
+    "name": "Consultar constancias de actualización de tutores y descargar informe",
+    "role": 2,
+    "source": "Consulta las constancias de cursos de actualización subidas por todos los tutores de la universidad y descarga un informe institucional consolidado.",
+    "guide": "Consulta las constancias de cursos de actualización subidas por todos los tutores de la universidad y descarga un informe institucional consolidado.",
+    "refs": "CU-21"
+  }, {
+    "id": "CU-22",
+    "name": "Configurar parámetros de operación y conexión institucional",
+    "role": 3,
+    "source": "Define el nombre e IP de la vista de datos de alumnos vigente, verifica conexión con Control Escolar/SICDE, configura la cuenta emisora de correos y horarios de atención (HU27).",
+    "guide": "Define el nombre e IP de la vista de datos de alumnos vigente, verifica conexión con Control Escolar/SICDE, configura la cuenta emisora de correos y horarios de atención.",
+    "refs": "CU-22 · HU27"
+  }, {
+    "id": "CU-23",
+    "name": "Importar masivamente información de usuarios (Carga Batch)",
+    "role": 3,
+    "source": "Sube archivos o sincroniza vistas procedentes de Servicios Escolares/SICDE/DRH (coordinadores, tutores, tutorados, trayectoria, EXANI y estudio socioeconómico) para poblar bases de datos (HU31, HU47, HU87).",
+    "guide": "Sube archivos o sincroniza vistas procedentes de Servicios Escolares/SICDE/DRH (coordinadores, tutores, tutorados, trayectoria, EXANI y estudio socioeconómico) para poblar bases de datos.",
+    "refs": "CU-23 · HU31 · HU47 · HU87"
+  }, {
+    "id": "CU-24",
+    "name": "Importar/eliminar claustro y ejecutar tramos de control de matrícula",
+    "role": 3,
+    "source": "Ejecuta la importación de tutores y grupos del periodo anterior (HU47), elimina importación de un EA para reasignación manual (HU104) y corre los tres tramos de control (HU121).",
+    "guide": "Ejecuta la importación de tutores y grupos del periodo anterior, elimina importación de un EA para reasignación manual y corre los tres tramos de control.",
+    "refs": "CU-24 · HU47 · HU104 · HU121"
+  }, {
+    "id": "CU-25",
+    "name": "Gestionar registros individuales de usuarios",
+    "role": 3,
+    "source": "Da de alta, modifica datos o realiza baja lógica de registros individuales de coordinadores, tutores y tutorados, sin acceso a información sensible como contraseñas.",
+    "guide": "Da de alta, modifica datos o realiza baja lógica de registros individuales de coordinadores, tutores y tutorados, sin acceso a información sensible como contraseñas.",
+    "refs": "CU-25"
+  }, {
+    "id": "CU-26",
+    "name": "Buscar usuarios en el padrón institucional",
+    "role": 3,
+    "source": "Localiza usuarios mediante apellido paterno, apellido materno, nombre(s), espacio de adscripción, cuenta de correo y, para tutorados, mediante número de cuenta.",
+    "guide": "Localiza usuarios mediante apellido paterno, apellido materno, nombre(s), espacio de adscripción, cuenta de correo y, para tutorados, mediante número de cuenta.",
+    "refs": "CU-26"
+  }, {
+    "id": "CU-27",
+    "name": "Limpiar, respaldar y descargar información del sistema",
+    "role": 3,
+    "source": "Ejecuta procesos controlados de depuración de bases de datos y respalda/descarga información total o selectiva por entidades/módulos y periodo.",
+    "guide": "Ejecuta procesos controlados de depuración de bases de datos y respalda/descarga información total o selectiva por entidades/módulos y periodo. Rol técnico-operativo encargado de parámetros de conexión, cargas masivas desde Servicios Escolares, tramos de control, depuración, respaldos y soporte, sin acceso a contraseñas.",
+    "refs": "CU-27"
+  }, {
+    "id": "CU-28",
+    "name": "Atender alertas técnicas y definir flujo de firma de constancias",
+    "role": 3,
+    "source": "Atiende alertas automáticas por indisponibilidad de datos de tutores (HU8), define el flujo de firma electrónica de nombramientos/reconocimientos (HU84) y consulta constancias de actualización.",
+    "guide": "Atiende alertas automáticas por indisponibilidad de datos de tutores, define el flujo de firma electrónica de nombramientos/reconocimientos y consulta constancias de actualización.",
+    "refs": "CU-28 · HU8 · HU84"
+  }, {
+    "id": "CU-29",
+    "name": "Consultar panel gráfico de indicadores del Espacio Académico",
+    "role": 4,
+    "source": "Ingresa al sistema y visualiza en gráficas información exclusiva de su espacio académico: porcentaje de tutorados asignados, nivel de riesgo académico, asignación tutor-tutorado y actividades registradas/realizadas.",
+    "guide": "Ingresa al sistema y visualiza en gráficas información exclusiva de su espacio académico: porcentaje de tutorados asignados, nivel de riesgo académico, asignación tutor-tutorado y actividades registradas/realizadas.",
+    "refs": "CU-29"
+  }, {
+    "id": "CU-30",
+    "name": "Filtrar indicadores del Espacio Académico por semestre y licenciatura",
+    "role": 4,
+    "source": "Filtra las consultas y gráficas de su espacio académico por periodo (semestre) y, en el caso de Nivel Superior, por licenciatura.",
+    "guide": "Filtra las consultas y gráficas de su espacio académico por periodo (semestre) y, en el caso de Nivel Superior, por licenciatura.",
+    "refs": "CU-30"
+  }, {
+    "id": "CU-31",
+    "name": "Generar y descargar reportes y Reporte Final de Evidencias del EA",
+    "role": 4,
+    "source": "Genera y descarga reportes estructurados a partir de los filtros aplicados, incluyendo el Reporte Final de Evidencias consolidado de su espacio académico (PDF/Excel) (HUXX).",
+    "guide": "Genera y descarga reportes estructurados a partir de los filtros aplicados, incluyendo el Reporte Final de Evidencias consolidado de su espacio académico (PDF/Excel).",
+    "refs": "CU-31 · HUXX"
+  }, {
+    "id": "CU-32",
+    "name": "Consultar indicadores de Mentoría y Asesoría Disciplinar de su EA",
+    "role": 4,
+    "source": "Visualiza y descarga reportes de atenciones brindadas por Personas mentoras y Asesores disciplinares dentro de su Espacio Académico por Unidad de Aprendizaje.",
+    "guide": "Visualiza y descarga reportes de atenciones brindadas por Personas mentoras y Asesores disciplinares dentro de su Espacio Académico por Unidad de Aprendizaje.",
+    "refs": "CU-32"
+  }, {
+    "id": "CU-33",
+    "name": "Consultar constancias de actualización de tutores de su EA",
+    "role": 4,
+    "source": "Consulta las constancias de cursos de actualización subidas únicamente por los tutores adscritos a su espacio académico y descarga el informe local correspondiente.",
+    "guide": "Consulta las constancias de cursos de actualización subidas únicamente por los tutores adscritos a su espacio académico y descarga el informe local correspondiente.",
+    "refs": "CU-33"
+  }, {
+    "id": "CU-34",
+    "name": "Iniciar sesión y operar con doble rol (Coordinador / Tutor)",
+    "role": 5,
+    "source": "Inicia sesión, acepta aviso de privacidad/confidencialidad (HU86), consulta recursos (HU101) y conmuta entre funciones de Coordinador de su EA y de Tutor de sus propios tutorados.",
+    "guide": "Inicia sesión, acepta aviso de privacidad/confidencialidad, consulta recursos y conmuta entre funciones de Coordinador de su EA y de Tutor de sus propios tutorados.",
+    "refs": "CU-34 · HU86 · HU101"
+  }, {
+    "id": "CU-35",
+    "name": "Elaborar diagnóstico tutorial del Espacio Académico",
+    "role": 5,
+    "source": "Concentra la información del periodo e indicadores académicos/de riesgo para generar y descargar el diagnóstico tutorial de su EA (HU46).",
+    "guide": "Concentra la información del periodo e indicadores académicos/de riesgo para generar y descargar el diagnóstico tutorial de su EA. Rol operativo de gestión por espacio académico con casos de uso desagregados, cuenta con capacidad de doble rol (Coordinador y Tutor).",
+    "refs": "CU-35 · HU46"
+  }, {
+    "id": "CU-36",
+    "name": "Registrar Plan de Trabajo de la Coordinación",
+    "role": 5,
+    "source": "Captura y guarda el plan de trabajo único por periodo de su Espacio Académico en formato PDF con número de folio consecutivo (HU73).",
+    "guide": "Captura y guarda el plan de trabajo único por periodo de su Espacio Académico en formato PDF con número de folio consecutivo.",
+    "refs": "CU-36 · HU73"
+  }, {
+    "id": "CU-37",
+    "name": "Registrar Programa General del Claustro de Tutoría",
+    "role": 5,
+    "source": "Documenta sesiones de trabajo, acuerdos y actividades colegiadas del claustro de tutoría de su Espacio Académico en PDF (HU108).",
+    "guide": "Documenta sesiones de trabajo, acuerdos y actividades colegiadas del claustro de tutoría de su Espacio Académico en PDF. Rol operativo de gestión por espacio académico con casos de uso desagregados, cuenta con capacidad de doble rol (Coordinador y Tutor).",
+    "refs": "CU-37 · HU108"
+  }, {
+    "id": "CU-38",
+    "name": "Consultar padrón local e indicador de asignación pendiente",
+    "role": 5,
+    "source": "Consulta el padrón de su EA e indicador activo de tutorados sin tutor asignado (HU30), así como trayectoria, socioeconómico y EXANI de sus tutorados (HU31–HU33).",
+    "guide": "Consulta el padrón de su EA e indicador activo de tutorados sin tutor asignado, así como trayectoria, socioeconómico y EXANI de sus tutorados.",
+    "refs": "CU-38 · HU30 · HU31–HU33"
+  }, {
+    "id": "CU-39",
+    "name": "Dar de alta, baja, reactivar y buscar tutores de su EA",
+    "role": 5,
+    "source": "Registra nuevos tutores validados en SICDE/DRH (HU9), cambia su estatus entre activo e inactivo (HU62, HU63) y busca/exporta tutores de su EA (HU8).",
+    "guide": "Registra nuevos tutores validados en SICDE/DRH, cambia su estatus entre activo e inactivo y busca/exporta tutores de su EA. Rol operativo de gestión por espacio académico con casos de uso desagregados, cuenta con capacidad de doble rol (Coordinador y Tutor).",
+    "refs": "CU-39 · HU9 · HU62 · HU63 · HU8"
+  }, {
+    "id": "CU-40",
+    "name": "Registrar manualmente tutorados en su EA",
+    "role": 5,
+    "source": "Da de alta manualmente a tutorados vigentes en Control Escolar dentro de su Espacio Académico evitando duplicados (HU11).",
+    "guide": "Da de alta manualmente a tutorados vigentes en Control Escolar dentro de su Espacio Académico evitando duplicados. Rol operativo de gestión por espacio académico con casos de uso desagregados, cuenta con capacidad de doble rol (Coordinador y Tutor).",
+    "refs": "CU-40 · HU11"
+  }, {
+    "id": "CU-41",
+    "name": "Registrar y dar de baja a docentes como Asesor disciplinar",
+    "role": 5,
+    "source": "Da de alta y habilita a docentes de su EA como Asesores disciplinares para ofertar horarios y Unidades de Aprendizaje, y los da de baja o inactiva cuando concluyen su participación.",
+    "guide": "Da de alta y habilita a docentes de su EA como Asesores disciplinares para ofertar horarios y Unidades de Aprendizaje, y los da de baja o inactiva cuando concluyen su participación.",
+    "refs": "CU-41"
+  }, {
+    "id": "CU-42",
+    "name": "Generar asignación automática (propuesta) de grupos de tutoría",
+    "role": 5,
+    "source": "Genera propuestas automáticas de conformación de grupos considerando programa educativo, nivel de riesgo y tipo de tutor (HU13).",
+    "guide": "Genera propuestas automáticas de conformación de grupos considerando programa educativo, nivel de riesgo y tipo de tutor. Rol operativo de gestión por espacio académico con casos de uso desagregados, cuenta con capacidad de doble rol (Coordinador y Tutor).",
+    "refs": "CU-42 · HU13"
+  }, {
+    "id": "CU-43",
+    "name": "Realizar asignación manual de tutorados a tutores",
+    "role": 5,
+    "source": "Asigna manualmente tutorados mediante lista de números de cuenta o filtros de búsqueda a tutores de su EA (HU98).",
+    "guide": "Asigna manualmente tutorados mediante lista de números de cuenta o filtros de búsqueda a tutores de su EA. Rol operativo de gestión por espacio académico con casos de uso desagregados, cuenta con capacidad de doble rol (Coordinador y Tutor).",
+    "refs": "CU-43 · HU98"
+  }, {
+    "id": "CU-44",
+    "name": "Aprobar creación de grupos y consultar/exportar reportes de grupo",
+    "role": 5,
+    "source": "Aprueba grupos en estado propuesta (HU37), consulta su detalle (HU35) y descarga reportes de grupo en PDF o Excel (HU36).",
+    "guide": "Aprueba grupos en estado propuesta, consulta su detalle y descarga reportes de grupo en PDF o Excel. Rol operativo de gestión por espacio académico con casos de uso desagregados, cuenta con capacidad de doble rol (Coordinador y Tutor).",
+    "refs": "CU-44 · HU37 · HU35 · HU36"
+  }, {
+    "id": "CU-45",
+    "name": "Reemplazar tutor de un grupo",
+    "role": 5,
+    "source": "Reemplaza al tutor de un grupo en periodo activo conservando el historial de actividades y transfiriendo citas/preguntas pendientes (HU38).",
+    "guide": "Reemplaza al tutor de un grupo en periodo activo conservando el historial de actividades y transfiriendo citas/preguntas pendientes. Rol operativo de gestión por espacio académico con casos de uso desagregados, cuenta con capacidad de doble rol (Coordinador y Tutor).",
+    "refs": "CU-45 · HU38"
+  }, {
+    "id": "CU-46",
+    "name": "Aprobar o rechazar solicitudes de cambio de tutor",
+    "role": 5,
+    "source": "Atiende solicitudes de cambio de tutor de su EA aprobando y reasignando nuevo tutor (HU39) o rechazando con justificación y notificación (HU115).",
+    "guide": "Atiende solicitudes de cambio de tutor de su EA aprobando y reasignando nuevo tutor o rechazando con justificación y notificación.",
+    "refs": "CU-46 · HU39 · HU115"
+  }, {
+    "id": "CU-47",
+    "name": "Enviar notificaciones de asignación y mensajes vía MS Teams",
+    "role": 5,
+    "source": "Emite y reenvía notificaciones de asignación a tutores (HU44) y tutorados (HU45), y envía mensajes directos vía MS Teams desde las vistas de consulta.",
+    "guide": "Emite y reenvía notificaciones de asignación a tutores y tutorados, y envía mensajes directos vía MS Teams desde las vistas de consulta.",
+    "refs": "CU-47 · HU44 · HU45"
+  }, {
+    "id": "CU-48",
+    "name": "Monitorear cumplimiento de tutores, tutorados y cobertura",
+    "role": 5,
+    "source": "Consulta métricas de tutores (plan, licenciatura, contratación, tutorados y actividades), seguimiento por riesgo/licenciatura, gráfica de cobertura (HU99) y evaluación académica (HUXX).",
+    "guide": "Consulta métricas de tutores (plan, licenciatura, contratación, tutorados y actividades), seguimiento por riesgo/licenciatura, gráfica de cobertura y evaluación académica. Rol operativo de gestión por espacio académico con casos de uso desagregados, cuenta con capacidad de doble rol (Coordinador y Tutor).",
+    "refs": "CU-48 · HU99 · HUXX"
+  }, {
+    "id": "CU-49",
+    "name": "Validar evidencias contra Plan de Trabajo y puntaje PROED",
+    "role": 5,
+    "source": "Consulta evidencias de tutorados, valida evidencias de tutores contra su plan y verifica tutorías finalizadas que no alcanzaron el 51% automático para puntaje PROED (HU78).",
+    "guide": "Consulta evidencias de tutorados, valida evidencias de tutores contra su plan y verifica tutorías finalizadas que no alcanzaron el 51% automático para puntaje PROED.",
+    "refs": "CU-49 · HU78"
+  }, {
+    "id": "CU-50",
+    "name": "Validar atenciones y emitir constancia del Asesor disciplinar",
+    "role": 5,
+    "source": "Revisa y valida las atenciones y listas de asistencia registradas por los Asesores disciplinares de su EA, y emite su constancia de participación al cierre del semestre.",
+    "guide": "Revisa y valida las atenciones y listas de asistencia registradas por los Asesores disciplinares de su EA, y emite su constancia de participación al cierre del semestre.",
+    "refs": "CU-50"
+  }, {
+    "id": "CU-51",
+    "name": "Atender canalizaciones internas y corrección de datos",
+    "role": 5,
+    "source": "Consulta y responde canalizaciones internas de su EA cambiando su estatus a atendida (HU110), y resuelve solicitudes de rectificación de datos personales de tutorados.",
+    "guide": "Consulta y responde canalizaciones internas de su EA cambiando su estatus a atendida, y resuelve solicitudes de rectificación de datos personales de tutorados.",
+    "refs": "CU-51 · HU110"
+  }, {
+    "id": "CU-52",
+    "name": "Registrar cursos de nivelación y asesorías disciplinares del EA",
+    "role": 5,
+    "source": "Captura, edita y consulta los cursos de nivelación (HU122) y asesorías disciplinares impartidas por profesores en su EA (HU123), coexistiendo con el rol Asesor disciplinar.",
+    "guide": "Captura, edita y consulta los cursos de nivelación y asesorías disciplinares impartidas por profesores en su EA, coexistiendo con el rol Asesor disciplinar.",
+    "refs": "CU-52 · HU122 · HU123"
+  }, {
+    "id": "CU-53",
+    "name": "Registrar reporte final, descargar informes, encuesta y constancias",
+    "role": 5,
+    "source": "Captura el reporte final semestral de la coordinación (HU75, HU81), descarga reporte cuantitativo y constancias de actualización de su EA, responde encuesta (HU76) y descarga su nombramiento/reconocimiento (HU83).",
+    "guide": "Captura el reporte final semestral de la coordinación, descarga reporte cuantitativo y constancias de actualización de su EA, responde encuesta y descarga su nombramiento/reconocimiento.",
+    "refs": "CU-53 · HU75 · HU81 · HU76 · HU83"
+  }, {
+    "id": "CU-54",
+    "name": "Consultar indicadores exclusivos de su Programa Educativo (Licenciatura)",
+    "role": 6,
+    "source": "Ingresa al sistema (solo Nivel Superior) y visualiza información filtrada únicamente a su licenciatura: cantidad de tutores, tutorados, asignación tutor-tutorado, riesgo académico, actividades registradas y porcentaje de avance.",
+    "guide": "Ingresa al sistema (solo Nivel Superior) y visualiza información filtrada únicamente a su licenciatura: cantidad de tutores, tutorados, asignación tutor-tutorado, riesgo académico, actividades registradas y porcentaje de avance.",
+    "refs": "CU-54"
+  }, {
+    "id": "CU-55",
+    "name": "Consultar métricas de Mentoría y Asesoría Disciplinar de su PE",
+    "role": 6,
+    "source": "Visualiza el avance de atenciones brindadas por Personas mentoras y Asesores disciplinares en las Unidades de Aprendizaje pertenecientes a su licenciatura.",
+    "guide": "Visualiza el avance de atenciones brindadas por Personas mentoras y Asesores disciplinares en las Unidades de Aprendizaje pertenecientes a su licenciatura.",
+    "refs": "CU-55"
+  }, {
+    "id": "CU-56",
+    "name": "Descargar reportes de consulta del Programa Educativo",
+    "role": 6,
+    "source": "Descarga archivos con la información resultante de las consultas y seguimientos realizados sobre su licenciatura.",
+    "guide": "Descarga archivos con la información resultante de las consultas y seguimientos realizados sobre su licenciatura. Rol de supervisión académica restringido exclusivamente a su licenciatura dentro de espacios académicos de Nivel Superior.",
+    "refs": "CU-56"
+  }, {
+    "id": "CU-57",
+    "name": "Consultar constancias de actualización de tutores de su Programa Educativo",
+    "role": 6,
+    "source": "Consulta las constancias de cursos de actualización subidas únicamente por los tutores pertenecientes a su programa educativo (licenciatura) y descarga el informe correspondiente.",
+    "guide": "Consulta las constancias de cursos de actualización subidas únicamente por los tutores pertenecientes a su programa educativo (licenciatura) y descarga el informe correspondiente.",
+    "refs": "CU-57"
+  }, {
+    "id": "CU-58",
+    "name": "Revisar y actualizar información personal y de contacto",
+    "role": 7,
+    "source": "Consulta datos institucionales (solo lectura) y actualiza datos personales, correo alterno, teléfono, extensión, cargo y grado académico permitidos en su perfil (HU124).",
+    "guide": "Consulta datos institucionales (solo lectura) y actualiza datos personales, correo alterno, teléfono, extensión, cargo y grado académico permitidos en su perfil.",
+    "refs": "CU-58 · HU124"
+  }, {
+    "id": "CU-59",
+    "name": "Revisar indicadores de tutorados y emitir Reporte de Atención Tutorial",
+    "role": 7,
+    "source": "Consulta características, categoría de riesgo, trayectoria, estudio socioeconómico y EXANI de sus tutorados (HU31–HU33), marca su revisión individual obligatoria (HU69–HU71) y emite el PDF habilitante (HU126).",
+    "guide": "Consulta características, categoría de riesgo, trayectoria, estudio socioeconómico y EXANI de sus tutorados, marca su revisión individual obligatoria y emite el PDF habilitante.",
+    "refs": "CU-59 · HU31–HU33 · HU69–HU71 · HU126"
+  }, {
+    "id": "CU-60",
+    "name": "Registrar y consultar Plan de Trabajo semestral",
+    "role": 7,
+    "source": "Ingresa su plan de trabajo por espacio académico registrando propósito general, propósitos específicos por categoría de riesgo (Sin riesgo, Bajo, Medio, Alto) y actividades del catálogo institucional.",
+    "guide": "Ingresa su plan de trabajo por espacio académico registrando propósito general, propósitos específicos por categoría de riesgo (Sin riesgo, Bajo, Medio, Alto) y actividades del catálogo institucional.",
+    "refs": "CU-60"
+  }, {
+    "id": "CU-61",
+    "name": "Registrar disponibilidad horaria para tutorías y asesorías",
+    "role": 7,
+    "source": "Configura y actualiza los días y horarios continuos o intermitentes (lunes a sábado) en los que impartirá tutorías y asesorías durante el semestre (HU34).",
+    "guide": "Configura y actualiza los días y horarios continuos o intermitentes (lunes a sábado) en los que impartirá tutorías y asesorías durante el semestre.",
+    "refs": "CU-61 · HU34"
+  }, {
+    "id": "CU-62",
+    "name": "Agendar, gestionar tutorías, pase de lista y validar actividades",
+    "role": 7,
+    "source": "Programa tutorías individuales/grupales sin traslapes (HU54, HU117, HU120), descarga listas de asistencia, registra actividades realizadas con pase de lista, acepta/rechaza citas y actividades propuestas (HU58, HU91) y clasifica por factor (HU106).",
+    "guide": "Programa tutorías individuales/grupales sin traslapes, descarga listas de asistencia, registra actividades realizadas con pase de lista, acepta/rechaza citas y actividades propuestas y clasifica por factor.",
+    "refs": "CU-62 · HU54 · HU117 · HU120 · HU58 · HU91 · HU106"
+  }, {
+    "id": "CU-63",
+    "name": "Gestionar y responder preguntas de tutorados",
+    "role": 7,
+    "source": "Consulta y filtra su bandeja de preguntas recibidas (HU113) y envía respuestas de forma individual o grupal notificando por correo electrónico (HU114).",
+    "guide": "Consulta y filtra su bandeja de preguntas recibidas y envía respuestas de forma individual o grupal notificando por correo electrónico.",
+    "refs": "CU-63 · HU113 · HU114"
+  }, {
+    "id": "CU-64",
+    "name": "Registrar asesorías disciplinares (extra-plan) y evidencias",
+    "role": 7,
+    "source": "Registra asesorías disciplinares fuera de plan indicando unidad de aprendizaje y tutorados (coexistiendo con Asesor disciplinar), adjunta evidencias propias (archivo/liga) y valida evidencias de sus tutorados (HUXX).",
+    "guide": "Registra asesorías disciplinares fuera de plan indicando unidad de aprendizaje y tutorados (coexistiendo con Asesor disciplinar), adjunta evidencias propias (archivo/liga) y valida evidencias de sus tutorados.",
+    "refs": "CU-64 · HUXX"
+  }, {
+    "id": "CU-65",
+    "name": "Consultar asesorías por Persona mentora y/o Asesor disciplinar",
+    "role": 7,
+    "source": "Consulta los horarios, Unidades de Aprendizaje y disponibilidad de asesorías brindadas por Personas mentoras y/o Asesores disciplinares para orientar y canalizar a sus tutorados.",
+    "guide": "Consulta los horarios, Unidades de Aprendizaje y disponibilidad de asesorías brindadas por Personas mentoras y/o Asesores disciplinares para orientar y canalizar a sus tutorados.",
+    "refs": "CU-65"
+  }, {
+    "id": "CU-66",
+    "name": "Registrar canalizaciones, riesgos y atender alertas tempranas",
+    "role": 7,
+    "source": "Canaliza tutorados hacia áreas internas o dependencias externas (HU92), reporta condiciones de riesgo (abandono, vulnerabilidad, comunidades indígenas) (HU93) y da seguimiento a alertas tempranas (HUXX).",
+    "guide": "Canaliza tutorados hacia áreas internas o dependencias externas, reporta condiciones de riesgo (abandono, vulnerabilidad, comunidades indígenas) y da seguimiento a alertas tempranas.",
+    "refs": "CU-66 · HU92 · HU93 · HUXX"
+  }, {
+    "id": "CU-67",
+    "name": "Subir constancias de actualización, reporte final, encuesta y nombramiento",
+    "role": 7,
+    "source": "Sube y consulta sus constancias de cursos de actualización, registra su informe final semestral, responde la encuesta de satisfacción (HU76) y descarga su nombramiento/reconocimiento (HU83, HU85).",
+    "guide": "Sube y consulta sus constancias de cursos de actualización, registra su informe final semestral, responde la encuesta de satisfacción y descarga su nombramiento/reconocimiento.",
+    "refs": "CU-67 · HU76 · HU83 · HU85"
+  }, {
+    "id": "CU-68",
+    "name": "Primer ingreso con cambio obligatorio de contraseña y recuperación",
+    "role": 8,
+    "source": "En su primer ingreso cambia obligatoriamente la contraseña genérica asignada; cuenta además con flujo de recuperación de contraseña.",
+    "guide": "En su primer ingreso cambia obligatoriamente la contraseña genérica asignada; cuenta además con flujo de recuperación de contraseña. Rol estudiantil, puede estar inscrito/adscrito a más de un espacio académico o plan de estudios simultáneamente.",
+    "refs": "CU-68"
+  }, {
+    "id": "CU-69",
+    "name": "Realizar Planificador de Tiempo en el primer ingreso",
+    "role": 8,
+    "source": "Al ingresar por primera ocasión (tras cambiar contraseña), completa de forma obligatoria el planificador de tiempo desarrollado para este fin.",
+    "guide": "Al ingresar por primera ocasión (tras cambiar contraseña), completa de forma obligatoria el planificador de tiempo desarrollado para este fin.",
+    "refs": "CU-69"
+  }, {
+    "id": "CU-70",
+    "name": "Consultar/editar datos personales, socioeconómicos y solicitar corrección",
+    "role": 8,
+    "source": "Visualiza datos institucionales, actualiza datos de contacto autorizados (HU125) y estudio socioeconómico (HU87), consulta trayectoria/EXANI (HU31–HU33) y solicita correcciones al coordinador.",
+    "guide": "Visualiza datos institucionales, actualiza datos de contacto autorizados y estudio socioeconómico, consulta trayectoria/EXANI y solicita correcciones al coordinador. Rol estudiantil, puede estar inscrito/adscrito a más de un espacio académico o plan de estudios simultáneamente.",
+    "refs": "CU-70 · HU125 · HU87 · HU31–HU33"
+  }, {
+    "id": "CU-71",
+    "name": "Identificar tutor asignado, horario de atención y contactar vía MS Teams",
+    "role": 8,
+    "source": "Posterior al planificador, identifica a su tutor asignado, revisa su horario de atención, consulta su carátula de asignación y le envía mensajes directos por MS Teams para solicitar apoyo.",
+    "guide": "Posterior al planificador, identifica a su tutor asignado, revisa su horario de atención, consulta su carátula de asignación y le envía mensajes directos por MS Teams para solicitar apoyo.",
+    "refs": "CU-71"
+  }, {
+    "id": "CU-72",
+    "name": "Solicitar cambio de tutor",
+    "role": 8,
+    "source": "Registra de forma individual una solicitud de cambio de tutor capturando el motivo, sujeta al límite máximo de tres cambios aprobados en su trayectoria académica (HU41).",
+    "guide": "Registra de forma individual una solicitud de cambio de tutor capturando el motivo, sujeta al límite máximo de tres cambios aprobados en su trayectoria académica.",
+    "refs": "CU-72 · HU41"
+  }, {
+    "id": "CU-73",
+    "name": "Manifestar interés y postularse como aspirante a Persona mentora",
+    "role": 8,
+    "source": "Desde su perfil de tutorado manifiesta su interés de participar como persona mentora, quedando disponible en el padrón de aspirantes para revisión institucional.",
+    "guide": "Desde su perfil de tutorado manifiesta su interés de participar como persona mentora, quedando disponible en el padrón de aspirantes para revisión institucional.",
+    "refs": "CU-73"
+  }, {
+    "id": "CU-74",
+    "name": "Agendar citas de tutoría, gestionar seguimiento y proponer actividades",
+    "role": 8,
+    "source": "Consulta disponibilidad del tutor para solicitar citas (HU105), da seguimiento o cancela solicitudes pendientes (HU107, HU117) y propone actividades propias con evidencia fotográfica (HU91).",
+    "guide": "Consulta disponibilidad del tutor para solicitar citas, da seguimiento o cancela solicitudes pendientes y propone actividades propias con evidencia fotográfica.",
+    "refs": "CU-74 · HU105 · HU107 · HU117 · HU91"
+  }, {
+    "id": "CU-75",
+    "name": "Realizar preguntas al tutor y registrar evidencias con ligas",
+    "role": 8,
+    "source": "Envía dudas clasificadas por tema, consulta respuestas o cancela preguntas no respondidas (HU111, HU112) y registra/consulta evidencias en archivo o liga URL (HUXX).",
+    "guide": "Envía dudas clasificadas por tema, consulta respuestas o cancela preguntas no respondidas y registra/consulta evidencias en archivo o liga URL.",
+    "refs": "CU-75 · HU111 · HU112 · HUXX"
+  }, {
+    "id": "CU-76",
+    "name": "Consultar actividades, asesorías disciplinares y directorio institucional",
+    "role": 8,
+    "source": "Consulta sus actividades programadas/realizadas, horarios de asesorías disciplinares de tutores asesores de su EA (para escribirles por MS Teams) y el directorio de su espacio académico.",
+    "guide": "Consulta sus actividades programadas/realizadas, horarios de asesorías disciplinares de tutores asesores de su EA (para escribirles por MS Teams) y el directorio de su espacio académico.",
+    "refs": "CU-76"
+  }, {
+    "id": "CU-77",
+    "name": "Consultar información de asesorías por Persona mentora y/o Asesor disciplinar",
+    "role": 8,
+    "source": "Consulta los horarios de atención, Unidades de Aprendizaje y disponibilidad de asesorías ofrecidas por Personas mentoras y/o Asesores disciplinares de su Espacio Académico.",
+    "guide": "Consulta los horarios de atención, Unidades de Aprendizaje y disponibilidad de asesorías ofrecidas por Personas mentoras y/o Asesores disciplinares de su Espacio Académico.",
+    "refs": "CU-77"
+  }, {
+    "id": "CU-78",
+    "name": "Evaluar actividades tutoriales, mentorías y asesorías disciplinares",
+    "role": 8,
+    "source": "Evalúa cada actividad tutorial atendida (HU88) así como la atención recibida por parte de Personas mentoras o Asesores disciplinares, y responde la encuesta de satisfacción (HU76).",
+    "guide": "Evalúa cada actividad tutorial atendida así como la atención recibida por parte de Personas mentoras o Asesores disciplinares, y responde la encuesta de satisfacción.",
+    "refs": "CU-78 · HU88 · HU76"
+  }, {
+    "id": "CU-79",
+    "name": "Visualizar y descargar carnet de tutoría en PDF con código QR",
+    "role": 8,
+    "source": "Consulta en pantalla y descarga su carnet de tutoría en formato PDF con código QR una vez completadas las evaluaciones pendientes (HU89).",
+    "guide": "Consulta en pantalla y descarga su carnet de tutoría en formato PDF con código QR una vez completadas las evaluaciones pendientes.",
+    "refs": "CU-79 · HU89"
+  }, {
+    "id": "CU-80",
+    "name": "Gestionar alertas tempranas y notificaciones de asignación",
+    "role": 8,
+    "source": "Consulta notificaciones de asignación de tutor (HU45), visualiza alertas tempranas de riesgo académico y solicita asesoría disciplinar (HUXX).",
+    "guide": "Consulta notificaciones de asignación de tutor, visualiza alertas tempranas de riesgo académico y solicita asesoría disciplinar. Rol estudiantil, puede estar inscrito/adscrito a más de un espacio académico o plan de estudios simultáneamente.",
+    "refs": "CU-80 · HU45 · HUXX"
+  }, {
+    "id": "CU-81",
+    "name": "Iniciar/cerrar sesión, aceptar aviso de privacidad y consultar recursos",
+    "role": 9,
+    "source": "Se autentica con cuenta institucional autorizada (HU127), acepta el aviso de privacidad/confidencialidad (HU86), consulta recursos (HU101) y cierra sesión de forma segura.",
+    "guide": "Se autentica con cuenta institucional autorizada, acepta el aviso de privacidad/confidencialidad, consulta recursos y cierra sesión de forma segura. Personal de dependencias externas de la UAEMéx o instancias vinculadas habilitado con correo institucional para atender canalizaciones.",
+    "refs": "CU-81 · HU127 · HU86 · HU101"
+  }, {
+    "id": "CU-82",
+    "name": "Consultar bandeja de canalizaciones externas asignadas",
+    "role": 9,
+    "source": "Visualiza el listado de canalizaciones externas enviadas a su dependencia por los tutores de la universidad (HU92, HU110).",
+    "guide": "Visualiza el listado de canalizaciones externas enviadas a su dependencia por los tutores de la universidad. Personal de dependencias externas de la UAEMéx o instancias vinculadas habilitado con correo institucional para atender canalizaciones.",
+    "refs": "CU-82 · HU92 · HU110"
+  }, {
+    "id": "CU-83",
+    "name": "Atender y responder canalizaciones externas",
+    "role": 9,
+    "source": "Registra la respuesta institucional y la fecha de atención, cambiando el estatus de Pendiente a Atendida y notificando automáticamente al tutor y a los tutorados canalizados (HU110).",
+    "guide": "Registra la respuesta institucional y la fecha de atención, cambiando el estatus de Pendiente a Atendida y notificando automáticamente al tutor y a los tutorados canalizados.",
+    "refs": "CU-83 · HU110"
+  }, {
+    "id": "CU-84",
+    "name": "Iniciar/cerrar sesión, aceptar aviso de privacidad y consultar recursos",
+    "role": 10,
+    "source": "Se autentica en el sistema, acepta el aviso de privacidad/confidencialidad (HU86), consulta recursos de apoyo (HU101) y cierra sesión de forma segura.",
+    "guide": "Se autentica en el sistema, acepta el aviso de privacidad/confidencialidad, consulta recursos de apoyo y cierra sesión de forma segura.",
+    "refs": "CU-84 · HU86 · HU101"
+  }, {
+    "id": "CU-85",
+    "name": "Consultar registros consolidados de auditoría",
+    "role": 10,
+    "source": "Accede a la vista de auditoría aplicando filtros por periodo, Espacio Académico, tutor, tutorado, tipo de evidencia y estado de validación (HUXX Consulta de Auditoría).",
+    "guide": "Accede a la vista de auditoría aplicando filtros por periodo, Espacio Académico, tutor, tutorado, tipo de evidencia y estado de validación.",
+    "refs": "CU-85 · HUXX"
+  }, {
+    "id": "CU-86",
+    "name": "Inspeccionar detalle de evidencias, ligas y reportes",
+    "role": 10,
+    "source": "Visualiza el detalle completo de actividades vinculadas, archivos o ligas de evidencia, comentarios de validación y reportes consolidados asociados (HUXX).",
+    "guide": "Visualiza el detalle completo de actividades vinculadas, archivos o ligas de evidencia, comentarios de validación y reportes consolidados asociados. Perfil de fiscalización y control interno con acceso de solo lectura para verificar el cumplimiento normativo y el respaldo documental.",
+    "refs": "CU-86 · HUXX"
+  }, {
+    "id": "CU-87",
+    "name": "Exportar consultas e historial de auditoría",
+    "role": 10,
+    "source": "Descarga los resultados de auditoría en formato PDF o Excel y gestiona su historial de consultas generadas para respaldo institucional (HUXX).",
+    "guide": "Descarga los resultados de auditoría en formato PDF o Excel y gestiona su historial de consultas generadas para respaldo institucional.",
+    "refs": "CU-87 · HUXX"
+  }, {
+    "id": "CU-88",
+    "name": "Iniciar/cerrar sesión, aceptar aviso de privacidad y consultar recursos",
+    "role": 11,
+    "source": "Ingresa al sistema con credenciales institucionales, acepta el aviso de privacidad/confidencialidad (HU86), consulta recursos (HU101) y cierra sesión de forma segura.",
+    "guide": "Ingresa al sistema con credenciales institucionales, acepta el aviso de privacidad/confidencialidad, consulta recursos y cierra sesión de forma segura. Rol institucional responsable de captar aspirantes, validar expedientes para habilitar consulta, validar atenciones en segundo nivel, dar de baja y emitir constancias.",
+    "refs": "CU-88 · HU86 · HU101"
+  }, {
+    "id": "CU-89",
+    "name": "Buscar estudiantes interesados en ser persona mentora",
+    "role": 11,
+    "source": "Localiza dentro del sistema a los estudiantes que manifestaron interés desde su perfil de tutorado mediante criterios de búsqueda (nombre, número de cuenta, espacio académico o programa educativo).",
+    "guide": "Localiza dentro del sistema a los estudiantes que manifestaron interés desde su perfil de tutorado mediante criterios de búsqueda (nombre, número de cuenta, espacio académico o programa educativo).",
+    "refs": "CU-89"
+  }, {
+    "id": "CU-90",
+    "name": "Registrar documentación y aprobar/rechazar expediente de Persona mentora",
+    "role": 11,
+    "source": "Captura o verifica la documentación de registro y dictamina (aprueba o rechaza con motivo y notificación) el expediente; solo tras su validación la Persona mentora queda activa y consultable en el sistema.",
+    "guide": "Captura o verifica la documentación de registro y dictamina (aprueba o rechaza con motivo y notificación) el expediente; solo tras su validación la Persona mentora queda activa y consultable en el sistema.",
+    "refs": "CU-90"
+  }, {
+    "id": "CU-91",
+    "name": "Dar de baja o desactivar a una Persona mentora",
+    "role": 11,
+    "source": "Realiza la baja lógica o desactivación de una Persona mentora cuando concluye su participación, causa baja escolar o incumple lineamientos, conservando su historial.",
+    "guide": "Realiza la baja lógica o desactivación de una Persona mentora cuando concluye su participación, causa baja escolar o incumple lineamientos, conservando su historial.",
+    "refs": "CU-91"
+  }, {
+    "id": "CU-92",
+    "name": "Validar atenciones de Personas mentoras (Segundo nivel institucional)",
+    "role": 11,
+    "source": "Realiza la validación institucional definitiva de las atenciones previamente validadas por el encargado de Espacio Académico, como requisito previo para emitir constancias.",
+    "guide": "Realiza la validación institucional definitiva de las atenciones previamente validadas por el encargado de Espacio Académico, como requisito previo para emitir constancias.",
+    "refs": "CU-92"
+  }, {
+    "id": "CU-93",
+    "name": "Consultar información de personas mentoras por Espacio Académico",
+    "role": 11,
+    "source": "Consulta los datos, estatus y registros de participación de las personas mentoras activas/validadas aplicando filtros por Espacio Académico a nivel institucional.",
+    "guide": "Consulta los datos, estatus y registros de participación de las personas mentoras activas/validadas aplicando filtros por Espacio Académico a nivel institucional.",
+    "refs": "CU-93"
+  }, {
+    "id": "CU-94",
+    "name": "Emitir constancia de participación de personas mentoras",
+    "role": 11,
+    "source": "Tras completar la validación secuencial (EA e institucional) de evidencias y atenciones, genera y emite la constancia personalizada de participación para descarga.",
+    "guide": "Tras completar la validación secuencial (EA e institucional) de evidencias y atenciones, genera y emite la constancia personalizada de participación para descarga.",
+    "refs": "CU-94"
+  }, {
+    "id": "CU-95",
+    "name": "Emitir constancia de participación de responsables por Espacio Académico",
+    "role": 11,
+    "source": "Al concluir el semestre, genera y emite la constancia de participación correspondiente a la Persona encargada del programa de personas mentoras de cada Espacio Académico.",
+    "guide": "Al concluir el semestre, genera y emite la constancia de participación correspondiente a la Persona encargada del programa de personas mentoras de cada Espacio Académico.",
+    "refs": "CU-95"
+  }, {
+    "id": "CU-96",
+    "name": "Iniciar/cerrar sesión, aceptar aviso de privacidad y consultar recursos",
+    "role": 12,
+    "source": "Ingresa al sistema con credenciales institucionales, acepta el aviso de privacidad/confidencialidad (HU86), consulta recursos (HU101) y cierra sesión de forma segura.",
+    "guide": "Ingresa al sistema con credenciales institucionales, acepta el aviso de privacidad/confidencialidad, consulta recursos y cierra sesión de forma segura. Rol operativo a nivel Espacio Académico encargado del seguimiento local de personas mentoras, revisión de evidencias de capacitación, validación de primer nivel y descarga de su constancia.",
+    "refs": "CU-96 · HU86 · HU101"
+  }, {
+    "id": "CU-97",
+    "name": "Buscar personas mentoras y revisar documentación de registro de su EA",
+    "role": 12,
+    "source": "Localiza dentro del sistema a las personas mentoras validadas pertenecientes exclusivamente a su Espacio Académico y consulta su documentación de registro.",
+    "guide": "Localiza dentro del sistema a las personas mentoras validadas pertenecientes exclusivamente a su Espacio Académico y consulta su documentación de registro.",
+    "refs": "CU-97"
+  }, {
+    "id": "CU-98",
+    "name": "Revisar atenciones, evidencias y clasificar por Unidad de Aprendizaje",
+    "role": 12,
+    "source": "Consulta las atenciones registradas por las personas mentoras de su EA junto con sus listas de asistencia y evidencias, permitiendo revisar y clasificar por Unidad de Aprendizaje asesorada.",
+    "guide": "Consulta las atenciones registradas por las personas mentoras de su EA junto con sus listas de asistencia y evidencias, permitiendo revisar y clasificar por Unidad de Aprendizaje asesorada.",
+    "refs": "CU-98"
+  }, {
+    "id": "CU-99",
+    "name": "Revisar evidencias de capacitación de personas mentoras",
+    "role": 12,
+    "source": "Consulta y verifica las evidencias cargadas por las personas mentoras de su Espacio Académico que acreditan su participación en actividades de capacitación.",
+    "guide": "Consulta y verifica las evidencias cargadas por las personas mentoras de su Espacio Académico que acreditan su participación en actividades de capacitación.",
+    "refs": "CU-99"
+  }, {
+    "id": "CU-100",
+    "name": "Validar atenciones de Personas mentoras (Primer nivel EA)",
+    "role": 12,
+    "source": "Evalúa en primer nivel las atenciones y listas de asistencia registradas por las personas mentoras de su EA, habilitando su paso a validación institucional.",
+    "guide": "Evalúa en primer nivel las atenciones y listas de asistencia registradas por las personas mentoras de su EA, habilitando su paso a validación institucional.",
+    "refs": "CU-100"
+  }, {
+    "id": "CU-101",
+    "name": "Descargar constancia de participación como responsable de EA",
+    "role": 12,
+    "source": "Al concluir el semestre y tras su emisión por parte del Nivel Institucional, descarga su constancia de participación como responsable del programa en su Espacio Académico.",
+    "guide": "Al concluir el semestre y tras su emisión por parte del Nivel Institucional, descarga su constancia de participación como responsable del programa en su Espacio Académico.",
+    "refs": "CU-101"
+  }, {
+    "id": "CU-102",
+    "name": "Iniciar/cerrar sesión, aceptar aviso de privacidad y consultar recursos",
+    "role": 13,
+    "source": "Ingresa al sistema con credenciales institucionales, acepta el aviso de privacidad/confidencialidad (HU86), consulta recursos (HU101) y cierra sesión de forma segura.",
+    "guide": "Ingresa al sistema con credenciales institucionales, acepta el aviso de privacidad/confidencialidad, consulta recursos y cierra sesión de forma segura. Estudiante participante en mentoría entre pares que solicita su registro, carga documentación y capacitación, oferta horarios/unidades, registra atenciones y descarga su constancia.",
+    "refs": "CU-102 · HU86 · HU101"
+  }, {
+    "id": "CU-103",
+    "name": "Solicitar registro y cargar documentación en el programa",
+    "role": 13,
+    "source": "Registra su solicitud de ingreso al programa de personas mentoras y adjunta trayectoria académica, carta compromiso como persona mentora y formato de solicitud para validación institucional.",
+    "guide": "Registra su solicitud de ingreso al programa de personas mentoras y adjunta trayectoria académica, carta compromiso como persona mentora y formato de solicitud para validación institucional.",
+    "refs": "CU-103"
+  }, {
+    "id": "CU-104",
+    "name": "Cargar evidencias de participación en capacitación",
+    "role": 13,
+    "source": "Sube al sistema las constancias o evidencias que acreditan su participación en actividades de capacitación del programa de personas mentoras.",
+    "guide": "Sube al sistema las constancias o evidencias que acreditan su participación en actividades de capacitación del programa de personas mentoras.",
+    "refs": "CU-104"
+  }, {
+    "id": "CU-105",
+    "name": "Registrar horarios de atención y Unidades de Aprendizaje",
+    "role": 13,
+    "source": "Configura y actualiza los días y horarios en los que brindará mentoría, así como las Unidades de Aprendizaje que asesorará.",
+    "guide": "Configura y actualiza los días y horarios en los que brindará mentoría, así como las Unidades de Aprendizaje que asesorará.",
+    "refs": "CU-105"
+  }, {
+    "id": "CU-106",
+    "name": "Registrar atenciones brindadas con validación de alumnos del EA",
+    "role": 13,
+    "source": "Registra cada atención capturando el número de cuenta del estudiante (validando en tiempo real que pertenezca al Espacio Académico), la Unidad de Aprendizaje y la lista de asistencia.",
+    "guide": "Registra cada atención capturando el número de cuenta del estudiante (validando en tiempo real que pertenezca al Espacio Académico), la Unidad de Aprendizaje y la lista de asistencia.",
+    "refs": "CU-106"
+  }, {
+    "id": "CU-107",
+    "name": "Descargar constancia de participación personalizada",
+    "role": 13,
+    "source": "Al finalizar el semestre y tras completarse la validación secuencial (EA e institucional), descarga su constancia personalizada de participación como persona mentora.",
+    "guide": "Al finalizar el semestre y tras completarse la validación secuencial (EA e institucional), descarga su constancia personalizada de participación como persona mentora.",
+    "refs": "CU-107"
+  }, {
+    "id": "CU-108",
+    "name": "Iniciar/cerrar sesión, aceptar aviso de privacidad y consultar recursos",
+    "role": 14,
+    "source": "Ingresa al sistema con credenciales institucionales, acepta el aviso de privacidad/confidencialidad (HU86), consulta recursos (HU101) y cierra sesión de forma segura.",
+    "guide": "Ingresa al sistema con credenciales institucionales, acepta el aviso de privacidad/confidencialidad, consulta recursos y cierra sesión de forma segura. Docente habilitado en su Espacio Académico para brindar asesorías disciplinares en Unidades de Aprendizaje específicas, registrar horarios, documentar atenciones y descargar su constancia.",
+    "refs": "CU-108 · HU86 · HU101"
+  }, {
+    "id": "CU-109",
+    "name": "Registrar horarios de atención y Unidades de Aprendizaje",
+    "role": 14,
+    "source": "Configura y actualiza los días y horarios en los que brindará asesoría disciplinar, así como las Unidades de Aprendizaje que impartirá.",
+    "guide": "Configura y actualiza los días y horarios en los que brindará asesoría disciplinar, así como las Unidades de Aprendizaje que impartirá.",
+    "refs": "CU-109"
+  }, {
+    "id": "CU-110",
+    "name": "Registrar atenciones brindadas con validación de alumnos del EA",
+    "role": 14,
+    "source": "Registra cada asesoría indicando los números de cuenta de los estudiantes (validando que pertenezcan al Espacio Académico), la Unidad de Aprendizaje asesorada y la lista de asistencia.",
+    "guide": "Registra cada asesoría indicando los números de cuenta de los estudiantes (validando que pertenezcan al Espacio Académico), la Unidad de Aprendizaje asesorada y la lista de asistencia.",
+    "refs": "CU-110"
+  }, {
+    "id": "CU-111",
+    "name": "Descargar constancia de participación semestral",
+    "role": 14,
+    "source": "Al concluir el semestre y tras la validación de sus atenciones por el Coordinador de tutoría, descarga su constancia de participación como Asesor disciplinar.",
+    "guide": "Al concluir el semestre y tras la validación de sus atenciones por el Coordinador de tutoría, descarga su constancia de participación como Asesor disciplinar.",
+    "refs": "CU-111"
+  }],
+  pending = "Pendientes y Reglas de Control Antes de Diseñar Tablas y Prompt Final\nCampos del Plan de Trabajo y Reportes Finales: Especificar los campos exactos requeridos para el Plan de Trabajo de Coordinación y los Reportes Finales de Tutor y Coordinación.\nEstructura del Planificador de Tiempo del Tutorado: Definir si requiere secciones o preguntas específicas adicionales a una matriz semanal de distribución de horas.\nDefiniciones pendientes de INTEGRAA (HU84, HU88, HU117, HU120): Flujo de firma electrónica de constancias (DTICS), escala numérica de satisfacción y reglas finales de traslape de citas.\nRegla de gobernanza de requerimientos: Cualquier nueva actividad que se incorpore deberá indicar explícitamente el rol al que pertenece para mantener la integridad de permisos y trazabilidad.";
+const labels = '|Dirección DAE|Coordinación institucional|Administración técnica|Dirección de EA|Coordinación de tutoría|Coordinación de programa|Tutor|Tutorado|Dependencia|Auditoría|Mentoría institucional|Mentoría del EA|Persona mentora|Asesor disciplinar'.split('|');
+const names = '|Sandra Galván Mares|Humberto Altamirano Piña|Miriam Alba|Mateo León|Elena Soto|David Gil|Bruno Vega|Ana Ruiz|Julia Cano|Mario Lara|Eva Ortiz|Leo Vidal|Sara Cruz|Joel Paz'.split('|');
+const nav = '|Actividades y puntos|Cuentas y roles|Tablero institucional|Cumplimiento|Cierre semestral|Cursos de tutores|Evidencias|Mentoría y asesoría|Periodos|Coordinadores|Dependencias|Avance por espacio|Notificaciones|Planes e informes|Resultados académicos|Recursos y encuesta|Cobertura|Evidencias y bitácora|Reportes estadísticos|Mentoría y asesoría|Cursos de tutores|Conexiones|Carga masiva|Control de matrícula|Registros|Buscar usuarios|Respaldos|Soporte y firma|Indicadores del EA|Filtros académicos|Reporte de evidencias|Mentoría y asesoría|Cursos de tutores|Mi sesión y doble rol|Diagnóstico|Plan de trabajo|Claustro|Padrón de tutorados|Tutores|Alta de tutorado|Asesores disciplinares|Propuesta de grupos|Asignación manual|Aprobar grupos|Reemplazar tutor|Cambios de tutor|Mensajes|Seguimiento|Validar evidencias|Validar asesorías|Canalizaciones y datos|Cursos y asesorías|Cierre de coordinación|Mi licenciatura|Mentoría y asesoría|Descargar reportes|Cursos de tutores|Datos personales|Revisión y diagnóstico|Plan de trabajo|Disponibilidad|Tutorías y asistencia|Preguntas|Asesorías y evidencias|Oferta de apoyo|Canalización y riesgo|Informe y constancias|Contraseña|Planificador semanal|Mis datos|Mi tutor|Cambio de tutor|Quiero ser mentor|Citas y propuestas|Preguntas y evidencias|Actividades y directorio|Oferta de apoyo|Evaluaciones|Carnet de tutoría|Alertas y avisos|Sesión y recursos|Canalizaciones|Registrar atención|Sesión y recursos|Consulta de auditoría|Detalle de evidencias|Historial y descarga|Sesión y recursos|Aspirantes|Dictamen|Baja de mentor|Validación institucional|Mentores activos|Constancia de mentor|Constancia de responsable|Sesión y recursos|Mentores del EA|Atenciones|Capacitación|Validación del EA|Mi constancia|Sesión y recursos|Solicitud de ingreso|Capacitación|Horarios y unidades|Registrar mentoría|Mi constancia|Sesión y recursos|Horarios y unidades|Registrar asesoría|Mi constancia'.split('|');
+const $ = id => document.getElementById(id),
+  esc = x => String(x ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", "&#39;"),
+  v = id => $(id)?.value.trim() || '',
+  date = () => new Date().toLocaleString('es-MX');
+const paths = ['M2 9l10-5 10 5-10 5zM6 12v5q6 6 12 0v-5M22 9v9', 'M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15', 'M3 6h18M3 12h18M3 18h18', 'M3 20V4m0 16h18M8 16v-5m5 5V5m5 11V8', 'M15 21v-3a6 5 0 0 0-12 0v3M9 3a4 4 0 1 0 .01 0M17 4q6 3 0 7m1 3q4 1 4 6', 'M4 12l5 5L20 6', 'M5 12h14m-6-6 6 6-6 6', 'M4 4h16v13H9l-5 4z'];
+const icon = i => '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[i] + '"/></svg>';
+const brand = '<div class="brand">' + icon(0) + 'INTEGRAA</div>';
+const art = '<svg class="art" viewBox="0 0 440 190" aria-hidden="true"><circle cx="306" cy="97" r="77" fill="#efbc64"/><path fill="#5387d1" d="M0 190Q110 45 222 155Q350 39 440 88V190"/><path fill="#183c75" d="M0 190Q110 105 222 165Q350 105 440 130V190"/>' + [70, 104, 365, 401, 433].map((x, i) => '<ellipse cx="' + x + '" cy="139" rx="16" ry="' + (35 + 13 * (i % 3)) + '" fill="#102e58"/><path stroke="#5082bd" stroke-width="2" d="M' + x + ' 183v-65"/>').join('') + '<path fill="#e8effb" d="M120 180V93H350V180Z"/><path fill="#173a69" d="M111 94h248v-9H111z"/>' + Array.from({
+  length: 9
+}, (_, i) => '<path fill="#2a518d" d="M' + (125 + i * 25) + ' 175v-50a10 10 0 0 1 20 0v50z"/>').join('') + '<path fill="#fff3d8" d="M190 180V74h90v106"/><path fill="#fff6df" stroke="#1c437b" stroke-width="5" d="M175 80l60-38 60 38z"/><circle cx="235" cy="65" r="7" fill="#d69b39"/><path fill="#173762" d="M214 179v-52a21 21 0 0 1 42 0v52zM111 175h248v7H111zM98 184h274v6H98z"/><path stroke="#b4d9ff" fill="none" stroke-width="2" d="M80 56q8-2 13 5 3-8 12-9m12-20q8 0 11 5 4-6 11-7"/></svg>';
+let route = null,
+  routePos = 0;
+let r = 1,
+  k = 3,
+  dual = false,
+  guide = false,
+  actions = [],
+  clock,
+  filters = {},
+  cache = {},
+  accepted = {},
+  pass = 'Demo2026',
+  initial = true,
+  planner = null;
+const mine = () => cu.map((x, i) => x?.role === r ? i : 0).filter(Boolean),
+  who = () => names[dual ? 5 : r],
+  code = j => 'rol' + String(j).padStart(2, '0'),
+  badge = (s, c = 'pill') => '<span class="' + c + '">' + esc(s) + '</span>',
+  box = s => '<section class="box">' + s + '</section>',
+  row = s => '<div class="controls">' + s + '</div>';
+function button(l, f, h = k, c = '', help = '') {
+  return '<button class="' + c + '" data-id="' + (actions.push(f) - 1) + '" data-tip="' + esc(cu[h].refs + ' · ' + l.replace(/<[^>]+>/g, '') + ' — ' + (help || cu[h].guide)) + '">' + l + '</button>';
+}
+const go = (h, l = nav[h], c = '') => button(l, () => openCase(h), h, c),
+  primary = (l, f, h = k) => button(l, f, h, 'primary');
+function hide() {
+  tip.hidden = true;
+}
+function hint(e) {
+  let b = e.target.closest('button');
+  if (!b) return;
+  (modal.open ? modal : document.body).append(tip);
+  tip.textContent = b.dataset.tip;
+  tip.hidden = false;
+  let a = b.getBoundingClientRect();
+  tip.style.left = Math.max(6, Math.min(a.left, innerWidth - tip.offsetWidth - 12)) + 'px';
+  tip.style.top = Math.max(6, a.bottom + tip.offsetHeight + 10 > innerHeight ? a.top - tip.offsetHeight - 7 : a.bottom + 7) + 'px';
+}
+for (let e of ['mouseover', 'focusin']) document.addEventListener(e, hint);
+for (let e of ['mouseout', 'focusout', 'scroll']) document.addEventListener(e, hide, true);
+document.addEventListener('click', e => {
+  hide();
+  let b = e.target.closest('button');
+  if (b) actions[+b.dataset.id]();
+});
+function tell(s) {
+  clearTimeout(clock);
+  (modal.open ? modal : document.body).append(toast);
+  toast.textContent = s;
+  toast.hidden = false;
+  clock = setTimeout(() => toast.hidden = true, 3500);
+}
+function dismiss() {
+  document.body.append(tip, toast);
+  hide();
+  modal.close();
+  modal.replaceChildren();
+}
+modal.oncancel = e => {
+  e.preventDefault();
+  dismiss();
+};
+function pop(t, s) {
+  dismiss();
+  modal.innerHTML = '<div class="between"><h2>' + t + '</h2>' + button('Cerrar ×', dismiss, k, 'link') + '</div>' + s;
+  modal.showModal();
+  hide();
+}
+const input = (id, l, x = '', type = 'text', attrs = '') => '<label>' + l + '<input id="' + id + '" type="' + type + '" value="' + esc(x) + '" ' + attrs + '></label>';
+const select = (id, l, a, x = '', event = '') => '<label>' + l + '<select id="' + id + '" onchange="' + event + '">' + a.map(y => '<option ' + (x === y ? 'selected' : '') + '>' + esc(y) + '</option>').join('') + '</select></label>';
+const fields = s => '<div class="fields">' + s + '</div>',
+  check = (id, l) => '<label><input type="checkbox" id="' + id + '"> ' + esc(l) + '</label>';
+function table(cols, rows) {
+  return '<div class="scroll"><table><thead><tr>' + cols.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' + rows.map(a => '<tr>' + a.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</tbody></table>' + (rows.length ? '' : '<p>No hay registros para esta consulta.</p>') + '</div>';
+}
+let formNo = 0;
+function form(labels, action, fn, defaults = []) {
+  let instance = ++formNo;
+  let ids = labels.map((_, i) => 'f' + instance + 'x' + i);
+  return fields(labels.map((l, i) => Array.isArray(l) ? select(ids[i], l[0], l[1], defaults[i]) : input(ids[i], l, defaults[i])).join('')) + row(primary(action, () => {
+    let a = ids.map(v);
+    if (a.includes('')) return tell('Completa los campos del ejemplo.');
+    fn(...a);
+  }));
+}
+function save(label = 'Registro guardado') {
+  logs.unshift([date(), who(), cu[k].id, label]);
+  dismiss();
+  render();
+  tell(label);
+}
+function collect(fieldsList, action, key = k) {
+  return form(fieldsList, action, (...a) => {
+    (cache[key] ??= []).unshift(a);
+    save(action + ' · Operación simulada');
+  }) + table(fieldsList.map(x => Array.isArray(x) ? x[0] : x), (cache[key] || []).map(a => a.map(esc)));
+}
+const logs = [['15/12/2026', 'Elena Soto', 'CU-44', 'Grupo aprobado']],
+  notifications = labels.map(() => []),
+  notify = (j, x) => notifications[j].unshift(date() + ' · ' + x);
+function logIn(traveling = false) {
+  dismiss();
+  actions = [];
+  dual = false;
+  if (!traveling) {
+    route = null;
+    guide = false;
+  }
+  app.innerHTML = '<div class="login">' + brand + '<div class="grid">' + box('<h1>Acceso de prueba</h1>' + (route === null ? '' : '<p class="pill">' + routes[route][0] + ' · ' + labels[cu[routes[route][1][routePos]].role] + '</p>') + '<p>Elige un rol para completar las credenciales ficticias. Los cambios se conservan al cambiar de cuenta y se reinician al recargar la página.</p>' + input('user', 'Cuenta') + input('pwd', 'Contraseña', '', 'password') + primary('Entrar ' + icon(6), enter) + row(button('Recuperar acceso de tutorado', () => {
+    pass = 'Demo2026';
+    initial = true;
+    tell('CU-68 · Clave temporal restablecida a Demo2026');
+  }, 68, 'link')) + '<p class="muted">Contraseña inicial · Demo2026<br>Usa solo datos ficticios. Esta demostración no transmite información a servicios externos.</p>') + box('<h2>14 perfiles disponibles</h2><div class="listing">' + labels.slice(1).map((l, i) => button('<div>' + l + '<br><small>' + code(i + 1) + '</small></div>' + icon(6), () => {
+    user.value = code(i + 1);
+    if (i === 7 && !initial) tell('Escribe la contraseña ficticia que elegiste o recupera el acceso.');
+    pwd.value = i === 7 && !initial ? '' : 'Demo2026';
+    pwd.focus();
+  }, cu.findIndex(x => x?.role === i + 1))).join('') + '</div>') + '</div></div>';
+  pwd.onkeydown = e => {
+    if (e.key === 'Enter') enter();
+  };
+}
+function enter() {
+  let i = labels.findIndex((_, j) => code(j) === v('user'));
+  if (i < 1 || v('pwd') !== (i === 8 ? pass : 'Demo2026')) return tell('Revisa la cuenta y la contraseña de prueba.');
+  r = i;
+  filters = {};
+  k = mine()[0];
+  if (i === 8) k = initial ? 68 : planner ? 71 : 69;else if ([5, 9, 10, 11, 12, 13, 14].includes(i) && accepted[i]) k = mine()[1];else if (i === 1) k = 3;
+  if (route !== null) {
+    let dest = routes[route][1][routePos];
+    if (cu[dest].role !== i) route = null;else if (!gated()) k = dest;
+  }
+  render();
+}
+const gated = () => r === 8 && (initial || !planner) || [5, 9, 10, 11, 12, 13, 14].includes(r) && !accepted[r];
+function openCase(h) {
+  if (!mine().includes(h) || gated() && k !== h) return;
+  dismiss();
+  k = h;
+  render();
+  scrollTo(0, 0);
+}
+function catalog() {
+  pop('Índice de casos de uso', input('find', 'Buscar por CU, HU, rol o función', '', 'search') + '<div class="listing" id="matches">' + cu.slice(1).map((x, i) => button('<div>' + x.refs + ' · ' + labels[x.role] + '<br>' + esc(x.name) + '</div>' + icon(6), () => {
+    if (x.role === r && !gated()) openCase(i + 1);else pop(x.refs, '<h3>' + esc(roles[x.role][0]) + '</h3><p>' + esc(x.source) + '</p>' + button('Volver al índice', catalog, i + 1));
+  }, i + 1)).join('') + '</div>');
+  $('find').oninput = () => {
+    for (let b of $('matches').children) b.style.display = b.textContent.toLowerCase().includes(v('find').toLowerCase()) ? 'flex' : 'none';
+  };
+}
+const routes = [['Constancia de mentoría', [106, 104, 99, 98, 100, 92, 94, 107]], ['Asesoría disciplinar', [109, 110, 50, 111]], ['Canalización externa', [66, 82, 83, 66]], ['Solicitud de cambio de tutor', [72, 46, 80]], ['Preguntas y respuestas', [75, 63, 75]], ['Interés y expediente de mentoría', [73, 103, 89, 90, 97]], ['Evaluación y carnet', [78, 79]], ['Cobertura y asignación', [17, 38, 42, 44, 17]]];
+function chooseRoute() {
+  pop('Recorridos entre perfiles', '<p>Selecciona un recorrido. Al pasar de un rol a otro se abrirá el acceso de prueba con la cuenta correspondiente. Completa la acción antes de avanzar para ver su resultado.</p><div class="listing">' + routes.map(([name, seq], i) => button('<div>' + name + '<br><small>' + seq.map(n => cu[n].id).join(' → ') + '</small></div>' + icon(6), () => {
+    route = i;
+    routePos = 0;
+    travel();
+  }, seq[0])).join('') + '</div>');
+}
+function travel() {
+  let j = routes[route][1][routePos],
+    target = cu[j].role;
+  guide = true;
+  if (target === r && !dual) {
+    openCase(j);
+    return;
+  }
+  logIn(true);
+  $('user').value = code(target);
+  $('pwd').value = target === 8 && !initial ? '' : 'Demo2026';
+}
+function tutorialPanel(x, i, a, lock) {
+  let path = route === null ? a : routes[route][1],
+    p = route === null ? i : routePos;
+  let dest = path[p + 1],
+    back = path[p - 1];
+  let controls = lock ? 'Completa el requisito de acceso para continuar.' : route !== null && k !== path[p] ? go(path[p], 'Retomar · ' + cu[path[p]].id) : row((back ? route === null ? go(back, 'Anterior') : button('Anterior', () => {
+    routePos--;
+    travel();
+  }, back) : '') + (dest ? route === null ? go(dest, 'Siguiente · ' + nav[dest], 'primary') : primary('Siguiente · ' + cu[dest].id + ' · ' + labels[cu[dest].role], () => {
+    routePos++;
+    travel();
+  }, dest) : button('Finalizar', () => {
+    guide = false;
+    route = null;
+    render();
+  })));
+  return '<section class="box guide"><div class="between"><b>' + x.refs + ' · ' + (route === null ? 'Este perfil' : routes[route][0]) + ' · ' + (p + 1) + ' de ' + path.length + '</b>' + (!lock ? button('Recorridos entre perfiles', chooseRoute, k, 'link') : '') + '</div><p>' + esc(x.guide) + '</p>' + controls + '</section>';
+}
+function render() {
+  hide();
+  actions = [];
+  let a = mine(),
+    i = a.indexOf(k),
+    x = cu[k],
+    lock = gated(),
+    demo = k === 3,
+    role = dual ? 5 : r;
+  app.innerHTML = '<aside id="side">' + brand + '<div style="margin:8px 10px 26px;font-size:12px;color:#c1d3eb">Registro de actividades de tutoría</div><small>Rol ' + role + ' · ' + labels[r] + '</small>' + (lock ? [k] : a).map(j => go(j, '<span>' + cu[j].id + '</span>' + nav[j], j === k ? 'current' : '')).join('') + '<small>Demostración</small>' + button(icon(1) + 'Índice de 111 casos', catalog) + button('Definiciones pendientes', () => pop('Pendientes del documento', '<p class="pre">' + esc(pending) + '</p>')) + button('Cerrar sesión', logIn) + '</aside><main><header><div class="row">' + button(icon(2) + 'Menú', () => $('side').classList.toggle('open'), k, 'mobile') + badge('●  Demostración', 'warn') + '<span class="muted">UAEMéx &nbsp; / &nbsp; ' + labels[r] + '</span></div><div class="row">' + button(icon(1) + (guide ? 'Salir del tutorial' : 'Iniciar tutorial'), () => {
+    guide = !guide;
+    route = null;
+    render();
+  }, k, 'link') + button(icon(7) + notifications[role].length, () => pop('Avisos simulados', notifications[role].map(s => '<p>' + esc(s) + '</p>').join('') || 'Sin avisos.'), k, 'link') + button(who() + ' · Cambiar cuenta ▾', logIn, k, '', 'Selecciona otra cuenta de prueba para observar el mismo registro desde las funciones del rol que interviene en la siguiente etapa del caso de uso.') + '</div></header><article>' + (dual ? row(button('Volver a coordinación · CU-34', () => {
+    dual = false;
+    r = 5;
+    openCase(34);
+  }, 34)) : '') + (demo ? '<section class="box banner">' + art + '<div><span class="cap">CU-03 &nbsp; / &nbsp; Dirección DAE</span><h1>Tablero institucional</h1>Seguimiento de tutoría · Semestre 2026 B</div></section>' : '<div class="between">' + badge(x.refs) + '<small>Rol ' + r + ' · ' + labels[r] + ' · 2026 B</small></div><h1 style="margin-top:12px">' + nav[k] + '</h1>') + (guide ? tutorialPanel(x, i, a, lock) : demo ? '' : '<p>' + esc(x.guide) + '</p>') + ([28, 36, 53, 62, 67, 69, 78].includes(k) ? '<p class="warn">Pendiente de definición · ' + {
+    28: 'Firma electrónica',
+    36: 'Campos exactos del plan',
+    53: 'Campos del reporte y firma',
+    62: 'Reglas finales de traslape',
+    67: 'Campos del informe y firma',
+    69: 'Secciones adicionales del planificador',
+    78: 'Escala numérica de satisfacción'
+  }[k] + '</p>' : '') + view() + '<details class="box"><summary>' + x.refs + ' · Fundamento documental</summary><h3>' + esc(x.name) + '</h3><p>' + esc(x.source) + '</p><div class="pre">' + esc(roles[r].join('\n')) + '</div></details><small>Datos y archivos de ejemplo · Los cambios se reinician al recargar. Los servicios y las firmas se simulan localmente.</small></article></main>';
+}
+const ea = ['EA Norte', 'EA Sur', 'Plantel Centro'],
+  program = ['Informática', 'Diseño', 'Administración', 'Bachillerato'],
+  units = ['Álgebra', 'Diseño digital', 'Contabilidad', 'Matemáticas'],
+  risks = ['Sin riesgo', 'Bajo', 'Medio', 'Alto'],
+  days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const tutors = [names[7], names[5], 'Rosa Luna', 'José Ríos', 'Olga Díaz', 'Luis Prado'],
+  active = tutors.map(() => true);
+const pupils = Array.from({
+  length: 40
+}, (_, i) => ({
+  id: 26001 + i,
+  name: i ? ['Luis', 'Ana', 'Isabel', 'Iván', 'Diana', 'Sergio', 'Eva', 'Álex'][i % 8] + ' ' + ['Sosa', 'Bravo', 'Vera', 'León', 'Mata'][i >> 3] : names[8],
+  ea: i < 20 ? 0 : i < 30 ? 1 : 2,
+  p: Math.floor(i / 10),
+  t: [8, 9, 39].includes(i) ? -1 : i < 10 ? i % 2 : i < 20 ? 2 : i < 30 ? 3 : 4,
+  risk: risks[i % 4],
+  gender: i % 2 ? 'Hombre' : 'Mujer',
+  done: i % 5
+}));
+const person = pupils[0],
+  local = () => pupils.filter(x => x.ea === 0),
+  group = () => local().filter(x => x.t === (dual ? 1 : 0)),
+  assigned = () => tutors[person.t] || 'Sin asignar',
+  num = x => String(x.id),
+  counts = a => a.filter(x => x.t >= 0).length,
+  pct = a => a.length ? Math.round(counts(a) * 1000 / a.length) / 10 : 0;
+let survey = true,
+  dep = true,
+  advisor = true,
+  mentor = true,
+  interest = false,
+  status = 'Postulada',
+  docs = [],
+  training = true,
+  checked = false,
+  issued = {},
+  hist = [],
+  slots = {
+    7: ['Lunes', '10:00', '11:00'],
+    13: ['Martes', '12:00', '13:00', 'Álgebra'],
+    14: ['Viernes', '09:00', '11:00', 'Álgebra']
+  };
+const visits = [{
+    type: 13,
+    ids: '26001',
+    unit: 'Álgebra',
+    file: 'Lista M-01.pdf'
+  }, {
+    type: 14,
+    ids: '26002',
+    unit: 'Álgebra',
+    file: 'Lista A-01.pdf'
+  }],
+  evaluations = ['Tutoría · Planeación', 'Mentoría · Álgebra'],
+  graded = {},
+  questions = [{
+    text: '¿Cómo organizo el estudio?',
+    theme: 'Planeación',
+    owner: 0
+  }],
+  tickets = [{
+    type: 'Externa',
+    text: 'Apoyo académico',
+    id: '26001'
+  }, {
+    type: 'Interna',
+    text: 'Seguimiento',
+    id: '26002'
+  }],
+  requests = [],
+  corrections = [],
+  agenda = [],
+  proposed = [],
+  catalogue = [['Orientación académica', 5, true], ['Hábitos de estudio', 3, true]],
+  plans = {},
+  records = {},
+  revised = {},
+  report = {},
+  resources = {},
+  courses = [['Bruno Vega', 'Informática', 'EA Norte', 'Formación.pdf'], ['Rosa Luna', 'Diseño', 'EA Norte', 'Taller.pdf'], ['José Ríos', 'Administración', 'EA Sur', 'Curso.pdf']];
+const evidence = pupils.slice(0, 32).filter(x => x.t >= 0).map((x, i) => [i % 4 ? '2026 B' : '2026 A', ea[x.ea], tutors[x.t], x.name, i % 3 ? 'Archivo' : 'Liga', i % 2 ? 'Validada' : 'Pendiente', i === 3 ? 'Evidencia no disponible' : 'Evidencia ' + (i + 1), 'Orientación académica', i % 2 ? 'Revisada' : 'Por revisar', 'R-' + (i + 1)]);
+let downloads = [];
+function csv() {
+  let a = document.createElement('a');
+  a.download = cu[k].id + '-2026B.csv';
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + downloads.map(x => x.map(y => '"' + String(y).replace(/^[=+@-]/, "'$&").replaceAll('"', '""') + '"').join(',')).join('\r\n')], {
+    type: 'text/csv'
+  }));
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const pdf = () => button('Imprimir / PDF', () => window.print(), k, '', 'Abre la impresión del navegador para revisar los datos y guardar una copia en PDF del resultado de este caso de uso con información ficticia.');
+function output(cols, rows, exportable = true, history = false) {
+  let data = [cols, ...rows];
+  downloads = data;
+  return (exportable && rows.length ? row(pdf() + button('Excel · CSV', () => {
+    downloads = data;
+    csv();
+  }) + (history ? button('Guardar consulta', () => {
+    hist.unshift([r, date(), k, data]);
+    save('Consulta guardada');
+  }) : '')) : '') + table(cols, rows.map(a => a.map(esc))) + (history ? '<h3>Historial</h3>' + hist.filter(x => x[0] === r).map(x => button(x[1] + ' · ' + (x[3].length - 1) + ' registros', () => {
+    let temp = downloads;
+    downloads = x[3];
+    csv();
+    downloads = temp;
+  })).join('') : '');
+}
+function filter(cols, rows, idx, key) {
+  let f = filters[key] ??= {};
+  let html = fields(idx.map(i => select('filter' + i, cols[i], ['Todos', ...new Set(rows.map(x => x[i]))], f[i], "filters['" + key + "'][" + i + "]=this.value;render()")).join(''));
+  return [html, rows.filter(a => idx.every(i => !f[i] || f[i] === 'Todos' || a[i] === f[i]))];
+}
+function bar(n) {
+  return '<div class="bar"><div style="width:' + n + '%"></div></div>';
+}
+function stats(a) {
+  return '<div class="stats">' + a.map(([s, n], i) => '<section class="box metric"><span class="square">' + icon([4, 0, 3][i]) + '</span><div><b>' + n + '</b><small>' + s + '</small></div></section>').join('') + '</div>';
+}
+function dashboard() {
+  let a = r === 6 ? local().filter(x => !x.p) : [4, 5].includes(r) ? local() : pupils;
+  let cols = ['Espacio académico', 'Nivel', 'Contratación', 'Riesgo', 'Género', 'Unidad', 'Licenciatura', 'Periodo', 'Cuenta', 'Tutorado', 'Tutor', 'Realizadas / 4'];
+  let raw = a.map(x => [ea[x.ea], x.ea === 2 ? 'NMS' : 'NS', x.t < 0 ? 'Sin tutor' : x.t % 2 ? 'Asignatura' : 'Tiempo completo', x.risk, x.gender, units[x.p], program[x.p], '2026 B', x.id, x.name, tutors[x.t] || 'Sin tutor', x.done]);
+  if (r === 4) raw = raw.concat(raw.map(x => [...x.slice(0, 7), '2026 A', ...x.slice(8, 11), Math.max(0, x[11] - 1)]));
+  if (r === 4) filters.dash ??= {
+    7: '2026 B'
+  };
+  let [f, rows] = filter(cols, raw, k === 3 ? [0, 1, 2, 3, 4, 5] : r === 4 ? [7, 6] : r === 5 ? [3, 6] : [0], 'dash');
+  let unique = [...new Set(rows.map(x => x[8]))],
+    data = a.filter(x => unique.includes(x.id));
+  let info = stats([['Tutorados', data.length], ['Con tutor', counts(data)], ['Cobertura', pct(data) + ' %']]);
+  let groups = [...new Set(data.map(x => r === 6 ? x.risk : r === 4 || r === 5 ? program[x.p] : ea[x.ea]))].map(l => {
+    let b = data.filter(x => (r === 6 ? x.risk : r === 4 || r === 5 ? program[x.p] : ea[x.ea]) === l);
+    return [l, b.length, counts(b), pct(b) + ' %', bar(pct(b)), ...(k === 17 ? [pct(b) < 98 ? button('Emitir alerta', () => {
+      if (l === ea[0]) notify(5, 'Cobertura inferior al 98 %');
+      save('Alerta registrada · ' + l);
+    }) : badge('Cumple', 'tag')] : [])];
+  });
+  return info + box('<div class="between"><h2>Cobertura de tutoría</h2>' + badge(cu[k].refs) + '</div>' + f + table([r === 6 ? 'Riesgo' : [4, 5].includes(r) ? 'Licenciatura' : 'Espacio académico', 'Matrícula', 'Asignados', 'Cobertura', 'Avance', ...(k === 17 ? ['Meta ≥98 %'] : [])], groups)) + box('<h2>Detalle de asignaciones</h2><p>' + new Set(data.filter(x => x.t >= 0).map(x => x.t)).size + ' tutores · ' + rows.reduce((s, x) => s + x[11], 0) + ' actividades realizadas de ' + rows.length * 4 + ' programadas</p>' + output(cols, rows, [17, 19, 35, 56].includes(k)) + (k === 19 ? '<p>PRDI / POA · Evaluación ilustrativa del seguimiento académico por riesgo y cumplimiento.</p>' : ''));
+}
+function proofs() {
+  let c = ['Periodo', 'EA', 'Tutor', 'Tutorado', 'Tipo', 'Validación', 'Evidencia', 'Actividad', 'Comentarios', 'Reporte'],
+    [f, a] = filter(c, evidence.filter(x => r !== 4 || x[1] === ea[0] && (!filters.dash?.[6] || filters.dash[6] === 'Todos' || local().some(p => p.name === x[3] && program[p.p] === filters.dash[6]))), [0, 1, 2, 3, 4, 5], 'ev' + r);
+  return box(f + output(c, a, [7, 31, 87].includes(k), [7, 87].includes(k)) + (r === 10 ? row([85, 86, 87].filter(j => j !== k).map(j => go(j)).join('')) : ''));
+}
+function offer() {
+  return box(table(['Servicio', 'Persona', 'Día', 'Inicio', 'Fin', 'Unidad de Aprendizaje'], [13, 14].filter(j => j === 13 ? mentor : advisor).map(j => [labels[j], names[j], ...slots[j].map(esc)])));
+}
+function metrics() {
+  let cols = ['EA', 'Unidad', 'Servicio', 'Atenciones', 'Constancias'],
+    rows = [13, 14].flatMap(j => units.slice(0, r === 6 ? 1 : 2).map(u => [ea[0], u, labels[j], visits.filter(x => x.type === j && x.unit === u).length, Number(!!issued[j] && u === units[0])]));
+  if (r <= 2) rows.push([ea[1], units[2], 'Persona mentora', 4, 1]);
+  let [f, a] = filter(cols, rows, [0, 1], 'met' + r);
+  return box(f + output(cols, a, k !== 55));
+}
+function uploads(l, fn, link = false) {
+  return fields(input('file', l, '', 'file') + (link ? input('url', 'O liga de evidencia', '', 'url') : '')) + row(primary('Registrar', () => {
+    let file = $('file').files[0];
+    if (!file && (!link || !v('url') || !$('url').checkValidity())) return tell('Selecciona un archivo de prueba o una liga válida si está habilitada.');
+    fn(file?.name || v('url'), file);
+    save('Registro agregado a la muestra');
+  }));
+}
+function attend(j) {
+  let unit = slots[j][3];
+  return box('<p>EA Norte · Cuentas vigentes de ejemplo del 26001 al 26020. Prueba 26025 para verificar el rechazo de otro espacio.</p>' + fields(input('ids', j === 13 ? 'Número de cuenta' : 'Cuentas separadas por coma', '26001') + select('unit', 'Unidad', [unit]) + input('list', 'Lista de asistencia', '', 'file')) + check('example', 'Usar lista ficticia de asistencia') + row(primary('Guardar atención', () => {
+    let ids = v('ids').split(/[, ]+/);
+    if (j === 13 && ids.length !== 1 || ids.some(n => !local().some(p => num(p) === n))) return tell('Verifica que cada cuenta pertenezca al EA Norte.');
+    let file = $('list').files[0]?.name || ($('example').checked ? 'Lista de ejemplo.pdf' : '');
+    if (!file) return tell('Adjunta la lista de asistencia.');
+    visits.push({
+      type: j,
+      ids: ids.join(', '),
+      unit,
+      file
+    });
+    delete issued[j];
+    if (ids.includes('26001')) evaluations.push(labels[j] + ' · ' + unit + ' #' + visits.length);
+    save('Atención registrada para validación');
+  })) + visitTable(j));
+}
+function visitTable(j) {
+  return table(['Cuenta', 'Unidad', 'Asistencia', 'Validación EA', 'Institucional'], visits.filter(x => x.type === j).map(x => [x.ids, x.unit, esc(x.file), x.local || ([50, 100].includes(k) ? button('Validar en EA', () => {
+    x.local = who() + ' · ' + date();
+    save('Validación del EA registrada');
+  }) : 'Pendiente'), j === 14 ? 'No aplica' : x.inst || (k === 92 && x.local ? button('Validar definitivamente', () => {
+    x.inst = who() + ' · ' + date();
+    save('Validación institucional registrada');
+  }) : x.local ? 'Pendiente' : 'Falta validación del EA')]));
+}
+function certificate(j) {
+  let a = visits.filter(x => x.type === j),
+    ok = j === 12 || (j === 13 ? mentor : advisor) && a.length && a.every(x => x.local && (j === 14 || x.inst)) && (j !== 13 || checked);
+  return '<h3>Constancia de participación · ' + names[j] + '</h3><p>Escenario de cierre semestral · EA Norte · 2026 B</p>' + (issued[j] ? '<p>Emitida el ' + issued[j] + ' · Documento de demostración sin validez oficial</p>' + (r === j ? pdf() : badge('Emitida', 'tag')) : r === j ? 'Pendiente de emisión · ' + cu[j === 13 ? 94 : j === 12 ? 95 : 50].id : ok ? primary('Emitir constancia', () => {
+    issued[j] = date();
+    notify(j, 'Constancia disponible');
+    save('Constancia emitida');
+  }) : 'Falta validar la asistencia' + (j === 13 ? ' en CU-100 y CU-92 o verificar la evidencia de capacitación en CU-99.' : ' en CU-50.'));
+}
+function access() {
+  return box('<h2>' + esc(roles[r][0]) + '</h2>' + (accepted[r] ? badge('Aviso aceptado', 'tag') + row(resources[r] ? button('Descargar recurso', () => {
+    let a = document.createElement('a');
+    a.href = resources[r].url;
+    a.download = resources[r].name;
+    a.click();
+  }) : 'Sin recursos publicados para el perfil.') + (r === 5 ? primary('Cambiar a tutor', () => {
+    dual = true;
+    r = 7;
+    openCase(59);
+  }) : '') : '<p>Simulación del aviso de privacidad y confidencialidad. El documento no incluye el texto legal.</p>' + check('accept', 'Acepto el aviso en esta demostración') + row(primary('Continuar', () => {
+    if (!$('accept').checked) return tell('Falta aceptar el aviso.');
+    accepted[r] = true;
+    openCase(route === null ? k + 1 : routes[route][1][routePos]);
+  }))) + row(button('Cerrar sesión', logIn)));
+}
+function surveyForm() {
+  return !survey ? 'Encuesta inactiva' : records['survey' + r] ? badge('Encuesta respondida', 'tag') : form(['Opinión de ejemplo sobre el servicio'], 'Responder encuesta', s => {
+    records['survey' + r] = s;
+    save('Encuesta registrada');
+  });
+}
+function appointments() {
+  let t = r === 8 ? person.t : dual ? 1 : 0,
+    a = agenda.filter(x => x.owner === t && (r !== 8 || x.ids.includes('26001'))),
+    s = slots[t === 1 ? 5 : 7] || slots[7];
+  return box('<p>' + esc(tutors[t]) + ' · ' + s.map(esc).join(' · ') + '</p>' + fields(input('day', 'Fecha', '', 'date') + input('hour', 'Inicio', s[1], 'time') + input('until', 'Fin', s[2], 'time') + (r === 7 ? input('people', 'Cuentas individuales o grupales', group().map(num).join(', ')) + input('factor', 'Factor de clasificación') : '') + input('reason', 'Actividad')) + primary(r === 7 ? 'Programar' : 'Solicitar cita', () => {
+    let ids = r === 8 ? ['26001'] : v('people').split(/[, ]+/);
+    if (!tutors[t] || !v('day') || !v('hour') || v('hour') >= v('until') || !v('reason') || r === 7 && (!v('factor') || ids.some(n => !group().some(x => num(x) === n)))) return tell('Verifica fecha, horario, actividad y datos del grupo.');
+    if (r === 8 && (days[new Date(v('day') + 'T12:00').getDay() - 1] !== s[0] || v('hour') < s[1] || v('until') > s[2])) return tell('Selecciona una fecha y hora dentro de la disponibilidad publicada.');
+    if (clash(t, v('day'), v('hour'), v('until'))) return tell('Traslape con una cita programada.');
+    agenda.unshift({
+      ids,
+      owner: t,
+      date: v('day'),
+      start: v('hour'),
+      end: v('until'),
+      name: v('reason'),
+      factor: v('factor'),
+      state: r === 7 ? 'Programada' : 'Pendiente'
+    });
+    save('Cita registrada');
+  }) + table(['Fecha', 'Actividad', 'Cuentas', 'Estado', 'Acciones'], a.map(x => [x.date + ' ' + x.start + '–' + x.end, esc(x.name + ' ' + x.factor), x.ids.join(', '), x.state, x.state === 'Pendiente' ? (r === 8 ? ['Cancelar'] : ['Aceptar', 'Rechazar']).map(y => button(y, () => {
+    if (y === 'Aceptar' && clash(t, x.date, x.start, x.end)) return tell('Ese horario ya está ocupado.');
+    x.state = {
+      Aceptar: 'Programada',
+      Rechazar: 'Rechazada',
+      Cancelar: 'Cancelada'
+    }[y];
+    save(x.state);
+  })).join('') : x.state === 'Programada' && r === 7 ? button('Pase de lista', () => pop('Asistencia', x.ids.map(n => check('id' + n, n)).join('') + input('classification', 'Factor', x.factor) + primary('Registrar actividad', () => {
+    if (!v('classification')) return tell('Indica el factor.');
+    x.factor = v('classification');
+    x.state = 'Realizada';
+    x.att = x.ids.filter(n => $('id' + n).checked);
+    x.att.forEach(n => {
+      let p = pupils.find(y => num(y) === n);
+      if (p) p.done++;
+    });
+    if (x.att.includes('26001')) evaluations.push(x.name);
+    save('Asistencia guardada');
+  }))) : '—'])) + (r === 7 ? pdf() : '') + '<h3>Actividades propuestas</h3>' + (r === 8 ? input('desc', 'Descripción') + uploads('Evidencia fotográfica', name => proposed.unshift({
+    name,
+    text: v('desc'),
+    owner: t
+  })) : '') + table(['Actividad', 'Foto', 'Estado'], proposed.filter(x => x.owner === t).map(x => [esc(x.text), esc(x.name), x.state || (r === 7 ? ['Aceptar', 'Rechazar'].map(y => button(y, () => {
+    x.state = y === 'Aceptar' ? 'Aceptada' : 'Rechazada';
+    save(x.state);
+  })).join('') : 'Pendiente')])));
+}
+function clash(t, d, a, b) {
+  return agenda.some(x => x.owner === t && x.date === d && x.state === 'Programada' && a < x.end && b > x.start);
+}
+function search() {
+  return '<input class="noprint" type="search" placeholder="Buscar en la tabla" oninput="document.querySelectorAll(\'tbody tr\').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))">';
+}
+function respond(a) {
+  if (!a.length) return tell('No hay elementos pendientes.');
+  pop('Responder · ' + cu[k].id, form(['Respuesta'], 'Confirmar', s => {
+    a.forEach(x => {
+      x.response = s;
+      x.date = date();
+    });
+    notify(r === 9 ? 7 : 8, s);
+    if (r === 9) notify(8, s);
+    save('Respuesta registrada · Aviso simulado');
+  }));
+}
+function inbox() {
+  let a = questions.filter(x => r === 8 || x.owner === (dual ? 1 : 0));
+  return box((r === 8 ? form(['Tema', 'Pregunta'], 'Enviar pregunta', (theme, text) => {
+    questions.unshift({
+      theme,
+      text,
+      owner: person.t
+    });
+    save('Pregunta enviada');
+  }) : row(search() + button('Responder en grupo', () => respond(a.filter(x => !x.response && !x.cancel))))) + table(['Tema', 'Pregunta', 'Respuesta'], a.map(x => [esc(x.theme), esc(x.text), x.cancel ? 'Cancelada' : esc(x.response) || (r === 8 ? button('Cancelar', () => {
+    x.cancel = true;
+    save('Pregunta cancelada');
+  }) : button('Responder', () => respond([x])))]))) + (r === 8 ? evidenceForm() : '');
+}
+function evidenceForm() {
+  return box('<h2>Evidencias</h2>' + (r === 5 ? '' : uploads('Archivo de prueba', s => evidence.unshift(['2026 B', ea[0], r === 8 ? assigned() : who(), r === 8 ? who() : '—', v('url') ? 'Liga' : 'Archivo', 'Pendiente', s, 'Orientación académica', 'En revisión', 'R-' + evidence.length]), true)) + table(['Titular', 'Evidencia', 'Estado'], evidence.filter(x => r === 8 ? x[3] === who() : r === 7 ? x[2] === who() : x[1] === ea[0]).map(x => [esc(x[3]), esc(x[6]), x[5] === 'Pendiente' && (k === 64 && x[3] !== '—' || k === 49 && x[3] === '—') ? button('Validar', () => {
+    x[5] = 'Validada';
+    x[8] = 'Verificada por ' + who();
+    save('Validación registrada');
+  }) : x[5]])));
+}
+let proposal = [],
+  changed = 0,
+  periods = [['2026 B', 'Activo', '18/12/2026'], ['2026 A', 'Cerrado', '03/07/2026']],
+  users = names.slice(1).map((x, i) => [x, labels[i + 1], code(i + 1) + '@demo.invalid', i === 7 ? '26001' : '—', true]),
+  soc = 'Internet en casa',
+  localTutor = 0,
+  workplan = '',
+  finalEA = '',
+  approved = {},
+  sessionUnit = 'Álgebra';
+function transfer(x, t) {
+  if (x === person) {
+    questions.filter(q => !q.response && !q.cancel).forEach(q => q.owner = t);
+    agenda.filter(q => q.state === 'Pendiente').forEach(q => q.owner = t);
+    notify(8, 'Asignación · ' + (tutors[t] || 'Pendiente'));
+  }
+  x.t = t;
+  delete revised[x.id];
+  delete report[tutors[t]];
+}
+function validateEA() {
+  return box(table(['Expediente', 'Registro', 'Estado'], [['Plan de trabajo', esc(workplan)], ['Informe final', esc(finalEA)]].map(([l, x]) => [l, x || 'Sin captura', !x ? '—' : approved[l] || button('Validar', () => {
+    approved[l] = 'Validado · Firma simulada';
+    save('Validación guardada');
+  })])));
+}
+function people() {
+  let a = users.filter(x => r === 1 || [labels[5], labels[7], labels[8]].includes(x[1]));
+  return box(search() + (k === 26 ? '' : form(['Nombre y apellidos', ['Perfil', r === 1 ? labels.slice(1) : [labels[5], labels[7], labels[8]]], 'Correo'], 'Registrar', (n, l, e) => {
+    users.push([n, l, e, '—', true]);
+    save();
+  })) + table(['Nombre', 'Rol', 'Correo', 'Cuenta', 'Estado', 'Acciones'], a.map(x => [...x.slice(0, 4).map(esc), x[4] ? 'Activo' : 'Inactivo', k === 26 ? 'EA Norte' : button('Editar', () => pop('Datos del padrón', form(['Nombre', ['Perfil', r === 1 ? labels.slice(1) : [x[1]]], 'Correo'], 'Guardar', (n, l, e) => {
+    x.splice(0, 3, n, l, e);
+    save();
+  }, x))) + button(x[4] ? 'Desactivar' : 'Activar', () => {
+    x[4] = !x[4];
+    save('Estado actualizado');
+  })])));
+}
+function casesView() {
+  let a = tickets.filter(x => k === 51 ? x.type === 'Interna' : r === 9 ? x.type === 'Externa' : x.owner === (dual ? 1 : 0) || !dual && x.owner === undefined);
+  return box(table(['Cuenta', 'Tipo', 'Motivo', 'Estado', 'Respuesta'], a.map(x => [x.id, x.type, esc(x.text), x.response ? 'Atendida' : 'Pendiente', x.response ? esc(x.response) + ' · ' + x.date : [51, 83].includes(k) ? button('Responder', () => respond([x])) : '—'])) + (k === 82 ? go(83, 'Atender canalizaciones') : '') + (k === 51 ? table(['Rectificación', 'Resolución'], corrections.map(x => [esc(x.text), esc(x.response) || button('Resolver', () => respond([x]))])) : ''));
+}
+function profileData() {
+  return box('<h3>' + who() + ' · EA Norte · Informática</h3><p>Datos institucionales de solo lectura</p>' + form(r === 7 ? ['Correo alterno', 'Teléfono', 'Extensión', 'Cargo', 'Grado académico'] : ['Correo de contacto', 'Teléfono', 'Estudio socioeconómico'], 'Guardar cambios', (...a) => {
+    records[who()] = a;
+    if (r === 8) soc = a[2];
+    save();
+  }, records[who()] || (r === 8 ? ['ana@demo.invalid', '5550101', soc] : ['tutor@demo.invalid', '5550102', '12', 'Tutor', 'Maestría'])) + (r === 8 ? '<p>Trayectoria · Promedio 8.6 · EXANI 1080</p>' + form(['Dato que requiere rectificación'], 'Solicitar corrección', text => {
+    corrections.push({
+      text
+    });
+    notify(5, text);
+    save('Solicitud enviada');
+  }) : ''));
+}
+function review() {
+  return box(table(['Cuenta', 'Tutorado', 'Riesgo', 'Revisión individual'], group().map(x => [x.id, x.name, x.risk, ['Trayectoria', 'Estudio socioeconómico', 'EXANI'].map((l, i) => revised[x.id]?.[i] ? badge('✓ ' + l, 'tag') : button(l, () => pop(l + ' · ' + x.name, '<p>' + esc(['Promedio 8.6', x === person ? soc : 'Acceso a internet', 1080][i]) + '</p>' + primary('Marcar revisión', () => {
+    (revised[x.id] ??= {})[i] = true;
+    save('Revisión guardada');
+  })))).join(' ')])) + row(group().length && group().every(x => Object.keys(revised[x.id] || {}).length === 3) ? report[who()] ? pdf() : primary('Emitir reporte habilitante', () => {
+    report[who()] = true;
+    save('Reporte emitido · PDF disponible');
+  }) : 'Completa las tres revisiones de cada tutorado para habilitar el reporte.'));
+}
+function hours() {
+  let j = dual ? 5 : r;
+  return box(form([['Día', days], 'Inicio (HH:MM)', 'Fin (HH:MM)', ...(r === 7 ? [] : [['Unidad', units.slice(0, 2)]])], 'Guardar horario', (...a) => {
+    if (a.slice(1, 3).some(x => !/^([01]\d|2[0-3]):[0-5]\d$/.test(x)) || a[1] >= a[2]) return tell('Comprueba el horario de inicio y término.');
+    slots[j] = a;
+    save('Horario actualizado');
+  }, slots[j] || slots[7]));
+}
+function assign() {
+  let a = local().filter(x => x.t < 0);
+  return box('<h2>' + a.length + ' sin asignación</h2>' + search() + table(['Cuenta', 'Nombre', 'Programa', 'Riesgo'], a.map(x => [x.id, x.name, program[x.p], x.risk])) + form(['Cuentas separadas por comas', ['Tutor activo', tutors.filter((x, i) => active[i] && ![3, 4].includes(i))]], 'Asignar', (s, t) => {
+    let b = s.split(/[, ]+/).map(n => local().find(x => num(x) === n));
+    if (b.some(x => !x)) return tell('Cuenta ajena al EA.');
+    b.forEach(x => transfer(x, tutors.indexOf(t)));
+    save('Asignación registrada');
+  }));
+}
+function courseList() {
+  return output(['Tutor', 'Programa', 'EA', 'Constancia'], courses.filter(x => r <= 3 || x[2] === ea[0] && (r !== 6 || x[1] === program[0]) && (r !== 7 || x[0] === who())));
+}
+function view() {
+  if (r === 13 && !mentor && k >= 104) return box('Perfil inactivo · CU-91. El historial de participación se conserva.');
+  if (r === 14 && !advisor && k !== 108) return box('La coordinación del EA debe habilitar al asesor · CU-41.');
+  if (r === 8 && person.t < 0 && [71, 72, 74, 75].includes(k)) return box('Sin tutor asignado. Consulta el padrón desde la coordinación · CU-38 y CU-43.');
+  switch (k) {
+    case 1:
+      return box(form(['Actividad', 'Puntaje'], 'Agregar', (n, p) => {
+        if (!Number.isFinite(+p)) return tell('Introduce un puntaje numérico.');
+        catalogue.push([n, +p, true]);
+        save();
+      }) + table(['Actividad', 'Puntos', 'Estado', 'Acciones'], catalogue.map(x => [esc(x[0]), x[1], x[2] ? 'Activa' : 'Inactiva', button('Editar', () => pop('Actividad', form(['Nombre', 'Puntos'], 'Guardar', (n, p) => {
+        if (!Number.isFinite(+p)) return tell('Revisa los puntos.');
+        x[0] = n;
+        x[1] = +p;
+        save();
+      }, x))) + button(x[2] ? 'Desactivar' : 'Activar', () => {
+        x[2] = !x[2];
+        save();
+      })])));
+    case 2:
+    case 25:
+    case 26:
+      return people();
+    case 3:
+    case 17:
+    case 19:
+    case 29:
+    case 30:
+    case 35:
+    case 48:
+    case 54:
+    case 56:
+      return dashboard();
+    case 4:
+    case 12:
+      return box(table(['EA', 'Plan', 'Actividades', 'Informe final', 'Aviso'], ea.map((x, i) => [x, !i && workplan ? 'Registrado' : 'Pendiente', bar([68, 90, 78][i]), !i && finalEA ? 'Registrado' : 'Pendiente', button('Notificar', () => pop(x, form(['Mensaje correctivo'], 'Enviar', s => {
+        if (!i) notify(5, s);
+        save('Aviso simulado · ' + x);
+      })))])));
+    case 5:
+      return box('<p>Escenario de fin de semestre · Actividades realizadas</p>' + table(['Tutor', 'Actividad', 'Puntos', 'Autorización'], tutors.map((x, i) => [x, esc(catalogue[0][0]), catalogue[0][1], approved[x] || button('Validar cierre', () => {
+        if (confirm('¿Autorizar definitivamente el puntaje de ' + x + '?')) {
+          approved[x] = 'Autorizado · ' + catalogue[0][1];
+          save('Puntaje autorizado');
+        }
+      })])));
+    case 6:
+    case 21:
+    case 33:
+    case 57:
+      return box(courseList());
+    case 7:
+    case 31:
+    case 85:
+    case 86:
+    case 87:
+      return proofs();
+    case 8:
+    case 20:
+    case 32:
+    case 55:
+      return metrics();
+    case 9:
+      return box(form(['Periodo', ['Estado', ['Inactivo', 'Activo', 'Cerrado']], 'Límite de etapa y factor'], 'Guardar periodo', (...a) => {
+        periods.unshift(a);
+        save();
+      }) + table(['Periodo', 'Estado', 'Límite', 'Acciones'], periods.map(x => [...x.map(esc), button('Modificar', () => pop('Periodo', form(['Periodo', ['Estado', ['Inactivo', 'Activo', 'Cerrado']], 'Límite'], 'Guardar', (...a) => {
+        x.splice(0, 3, ...a);
+        save();
+      }, x)))])));
+    case 10:
+    case 39:
+    case 41:
+      {
+        let a = k === 10 ? [names[5]] : k === 41 ? [names[14]] : tutors.filter((x, i) => ![3, 4].includes(i));
+        let key = 'staff' + k;
+        let rows = records[key] ??= a.map(n => [n, true]);
+        return box(search() + form(['Clave de prueba DRH · 2026'], 'Validar y registrar', id => {
+          if (id !== '2026') return tell('Sin coincidencia vigente.');
+          if (rows.some(x => x[0] === 'Marta Roa')) return tell('Registro existente.');
+          rows.push(['Marta Roa', true]);
+          if (k === 39) {
+            active.push(true);
+            tutors.push('Marta Roa');
+          }
+          save();
+        }) + table(['Personal', 'Estado', 'Acción'], rows.map((x, i) => [esc(x[0]), x[1] ? 'Activo' : 'Inactivo', button(x[1] ? 'Inactivar' : 'Activar', () => {
+          x[1] = !x[1];
+          if (k === 41 && !i) advisor = x[1];
+          if (k === 39) active[tutors.indexOf(x[0])] = x[1];
+          save();
+        })])) + (k === 39 ? pdf() : '')).replace('undefined', '');
+      }
+    case 11:
+      return box(form(['Dependencia', ['Correo LDAP de ejemplo', ['apoyo@demo.invalid', 'inactivo@demo.invalid']]], 'Registrar', (n, e) => {
+        if (e.startsWith('inactivo')) return tell('LDAP simulado · Cuenta inactiva.');
+        (cache.deps ??= []).push([n, true]);
+        save();
+      }) + table(['Tipo', 'Dependencia', 'Estado', 'Acción'], [['Interna', 'Coordinación EA Norte', 'Activa', 'Consulta'], ['Externa', 'Apoyo', dep ? 'Activa' : 'Inactiva', button(dep ? 'Desactivar' : 'Activar', () => {
+        if (dep && tickets.some(x => x.type === 'Externa' && !x.response)) return tell('Hay canalizaciones pendientes · CU-83.');
+        dep = !dep;
+        save();
+      })], ...(cache.deps || []).map(x => ['Externa', esc(x[0]), x[1] ? 'Activa' : 'Inactiva', button('Cambiar estado', () => {
+        x[1] = !x[1];
+        save();
+      })])]));
+    case 13:
+    case 47:
+      return box(form([['Mensaje', k === 13 ? ['Inicio', 'Recordatorio · verde', 'Recordatorio · amarillo', 'Recordatorio · rojo', 'Cierre y pendientes'] : ['Asignación', 'Reenvío', 'MS Teams']], 'Texto'], 'Enviar aviso', (l, t) => {
+        (k === 13 ? [5] : [7, 8]).forEach(j => notify(j, l + ' · ' + t));
+        save('Envío simulado');
+      }));
+    case 14:
+      return validateEA();
+    case 15:
+      return box(table(['EA', 'Unidad', 'Acreditadas', 'No acreditadas'], units.map((u, i) => [ea[Math.max(i - 1, 0)], u, 8, 2])) + primary('Notificar informe', () => {
+        notify(5, 'Álgebra y Diseño digital · 8 acreditadas y 2 no acreditadas por unidad');
+        save('Informe notificado');
+      }));
+    case 16:
+      return box(select('target', 'Perfil', labels.slice(1)) + uploads('Recurso por perfil', (n, f) => resources[labels.indexOf(v('target'))] = {
+        name: n,
+        url: URL.createObjectURL(f)
+      }) + button(survey ? 'Desactivar encuesta' : 'Activar encuesta', () => {
+        survey = !survey;
+        save();
+      }) + table(['EA', 'Respuestas de muestra'], [[ea[0], Object.keys(records).filter(x => x.startsWith('survey')).length]]));
+    case 18:
+      return box(uploads('Evidencia institucional', n => (cache.institution ??= []).push(n)) + '<p>' + esc((cache.institution || []).join(', ')) + '</p>' + output(['Fecha', 'Usuario', 'CU', 'Movimiento'], logs));
+    case 22:
+      return box(form(['Vista de alumnos', 'IP de ejemplo', 'Correo emisor', 'Horario'], 'Guardar parámetros', (...a) => {
+        records.config = a;
+        save();
+      }, records.config || ['Alumnos', '192.0.2.1', 'demo@demo.invalid', '08:00–16:00']) + button('Verificar conexión', () => tell('SICDE · Conexión simulada. No se accede a sistemas externos.')));
+    case 23:
+      return box(select('kind', 'Datos', ['Coordinadores', 'Tutores', 'Tutorados', 'Trayectoria', 'EXANI', 'Estudio socioeconómico']) + uploads('Archivo de ejemplo', n => (cache.imports ??= []).push([v('kind'), n])) + button('Sincronizar vista de prueba', () => {
+        (cache.imports ??= []).push([v('kind'), 'Vista simulada']);
+        save('Sincronización simulada');
+      }) + table(['Entidad', 'Carga simulada'], (cache.imports || []).map(x => x.map(esc))));
+    case 24:
+      return box('<p>EA Norte · ' + counts(local()) + ' tutorados asignados</p>' + row(button('Importar periodo anterior', () => {
+        local().filter(x => x.t < 0).forEach(x => transfer(x, x.p ? 2 : 0));
+        save('Importación simulada');
+      }) + button('Eliminar importación', () => {
+        if (confirm('¿Dejar sin tutor al padrón de prueba del EA Norte?')) {
+          local().forEach(x => transfer(x, -1));
+          save('Padrón pendiente de asignación');
+        }
+      })) + ['Inicio', 'Semana 4', 'Semana 16'].map(l => button(l, () => {
+        records[l] = date();
+        save('Control simulado · ' + l);
+      }) + esc(records[l])).join(' '));
+    case 27:
+      return box(select('module', 'Respaldo de ejemplo', ['Todos los registros de muestra', 'Padrón', 'Bitácora'], ['Todos los registros de muestra', 'Padrón', 'Bitácora'][records.mod || 0], "records.mod=this.selectedIndex;render()") + output(['Periodo', 'Entidad', 'Registro'], [...(records.mod === 2 ? [] : pupils.map(x => ['2026 B', 'Padrón', x.name])), ...(records.mod === 1 ? [] : logs.map(x => ['2026 B', 'Bitácora', x[3]]))]) + button('Simular depuración', () => save('Depuración simulada · Sin cambios reales')));
+    case 28:
+      return box('<p>Alerta simulada · Vista de tutores no disponible</p>' + button('Atender alerta', () => {
+        records.alert = 'Atendida';
+        save('Alerta atendida');
+      }) + esc(records.alert) + table(['Tutor', 'Curso'], courses.map(x => [x[0], esc(x[3])])));
+    case 34:
+    case 81:
+    case 84:
+    case 88:
+    case 96:
+    case 102:
+    case 108:
+      return access();
+    case 36:
+      return box(workplan ? '<h2>Folio 001 · EA Norte</h2><p>' + esc(workplan) + '</p>' + pdf() : form(['Contenido ilustrativo del plan'], 'Guardar plan único', x => {
+        workplan = x;
+        save('Folio 001');
+      }));
+    case 37:
+      return box(collect(['Sesión', 'Acuerdos', 'Actividad colegiada'], 'Documentar sesión') + pdf());
+    case 38:
+      return box('<h2>' + local().filter(x => x.t < 0).length + ' sin tutor</h2>' + search() + table(['Cuenta', 'Nombre', 'Tutor', 'Ficha'], local().map(x => [x.id, x.name, tutors[x.t] || 'Sin tutor', button('Ver datos', () => pop(x.name, 'Trayectoria · Promedio 8.6<br>Estudio socioeconómico · ' + esc(x === person ? soc : 'Internet disponible') + '<br>EXANI · 1080'))])));
+    case 40:
+      return box(form(['Cuenta vigente de prueba · 26041'], 'Registrar', n => {
+        if (pupils.some(x => num(x) === n)) return tell('Cuenta duplicada.');
+        if (n !== '26041') return tell('No se encontró en el EA Norte.');
+        pupils.push({
+          ...person,
+          id: 26041,
+          name: 'Eva Arias',
+          t: -1
+        });
+        save('Alta en el padrón');
+      }));
+    case 42:
+    case 44:
+      return box((k === 42 ? primary('Generar propuesta', () => {
+        proposal = local().filter(x => x.t < 0).map(x => ({
+          x,
+          t: x.p ? 2 : x.risk === 'Alto' ? 1 : 0
+        })).filter(y => active[y.t]);
+        save('Distribución ilustrativa · Criterios de ponderación no especificados');
+      }) : '') + table(['Nombre', 'Programa', 'Riesgo', 'Tutor', 'Estado'], proposal.map(y => [y.x.name, program[y.x.p], y.x.risk, tutors[y.t], y.x.t >= 0 ? 'Asignado' : k === 42 ? 'Propuesta' : button('Aprobar', () => {
+        if (!active[y.t]) return tell('Tutor inactivo.');
+        transfer(y.x, y.t);
+        save('Grupo aprobado');
+      })])) + (k === 42 ? go(44, 'Revisar grupos') : output(['Cuenta', 'Tutorado', 'Tutor'], local().filter(x => x.t >= 0).map(x => [x.id, x.name, tutors[x.t]]))));
+    case 43:
+      return assign();
+    case 45:
+      return box(form([['Tutor actual', tutors.filter((x, i) => local().some(p => p.t === i))], ['Nuevo tutor', tutors.filter((x, i) => active[i] && ![3, 4].includes(i))]], 'Reemplazar', (a, b) => {
+        if (a === b || periods.find(x => x[0] === '2026 B')?.[1] !== 'Activo') return tell('Elige otro tutor en periodo activo.');
+        local().filter(x => x.t === tutors.indexOf(a)).forEach(x => transfer(x, tutors.indexOf(b)));
+        save('Pendientes transferidos e historial conservado');
+      }));
+    case 46:
+    case 72:
+      return box('<p>' + changed + ' de 3 cambios aprobados · ' + assigned() + '</p>' + (k === 72 && changed < 3 ? form(['Motivo del cambio'], 'Solicitar cambio', s => {
+        requests.push({
+          s
+        });
+        save('Solicitud registrada');
+      }) : '') + table(['Motivo', 'Resolución'], requests.map(x => [esc(x.s), esc(x.result) || (k === 72 ? 'Pendiente' : button('Resolver', () => pop('Solicitud de ' + person.name, form([['Resolución', ['Rechazar', ...tutors.filter((t, i) => active[i] && ![3, 4, person.t].includes(i))]], 'Justificación'], 'Confirmar', (t, m) => {
+        if (t !== 'Rechazar') {
+          if (changed >= 3) return tell('Límite de cambios alcanzado.');
+          changed++;
+          transfer(person, tutors.indexOf(t));
+        }
+        x.result = (t === 'Rechazar' ? 'Rechazada' : 'Aprobada') + ' · ' + m;
+        notify(8, x.result);
+        save('Solicitud atendida');
+      }))))])));
+    case 49:
+      return box('<p>Tutoría finalizada · 48 % de respuesta · ' + (records.proed ? 'Verificada' : button('Verificar para PROED', () => {
+        records.proed = true;
+        save();
+      })) + '</p><p>Tutoría finalizada · 65 % · Automática</p><p>Plan del tutor · ' + esc(plans[names[7]]?.join(' · ') || 'Orientación académica') + '</p>') + evidenceForm();
+    case 50:
+      return box(visitTable(14) + certificate(14));
+    case 51:
+    case 82:
+    case 83:
+      return casesView();
+    case 52:
+      return box(collect([['Tipo', ['Curso de nivelación', 'Asesoría disciplinar']], 'Actividad', 'Profesor'], 'Registrar') + (cache[52] || []).map((a, i) => button('Editar ' + (i + 1), () => pop('Editar', form(['Actividad', 'Profesor'], 'Guardar', (x, y) => {
+        a[1] = x;
+        a[2] = y;
+        save();
+      }, a.slice(1))))).join(''));
+    case 53:
+    case 67:
+      return box((k === 67 ? uploads('Constancia de actualización', n => courses.push([who(), program[0], ea[0], n])) : '') + form(['Informe semestral ilustrativo'], 'Registrar informe', s => {
+        if (k === 53) finalEA = s;else records[who() + 'final'] = s;
+        save();
+      }, [k === 53 ? finalEA : records[who() + 'final']]) + surveyForm() + row(button('Nombramiento de muestra', () => pop('Nombramiento · ' + who(), '2026 B · Sin firma oficial ' + button('Imprimir', () => window.print())))) + courseList());
+    case 58:
+    case 70:
+      return profileData();
+    case 59:
+      return review();
+    case 60:
+      return box(form(['Propósito general', ...risks.map(l => 'Propósito · ' + l), ['Actividad', catalogue.filter(x => x[2]).map(x => x[0])]], 'Guardar plan', (...a) => {
+        plans[who()] = a;
+        save('Plan guardado');
+      }, plans[who()]));
+    case 61:
+    case 105:
+    case 109:
+      return hours();
+    case 62:
+    case 74:
+      return appointments();
+    case 63:
+    case 75:
+      return inbox();
+    case 64:
+      return box(collect([['Unidad', units.slice(0, 2)], ['Tutorado', group().map(x => x.name)]], 'Registrar asesoría fuera de plan', 'extra' + who())) + evidenceForm();
+    case 65:
+    case 77:
+      return offer();
+    case 66:
+      return box(form([['Cuenta', group().map(num)], ['Destino', dep ? ['Interna', 'Externa'] : ['Interna']], 'Motivo'], 'Canalizar', (id, type, text) => {
+        tickets.push({
+          id,
+          type,
+          text,
+          owner: dual ? 1 : 0
+        });
+        save('Canalización enviada');
+      }) + form([['Riesgo', ['Abandono', 'Vulnerabilidad', 'Comunidades indígenas']], 'Seguimiento'], 'Reportar riesgo', (x, s) => {
+        notify(5, x + ' · ' + s);
+        save('Riesgo reportado');
+      })) + casesView();
+    case 68:
+      return box('<p>Utiliza una contraseña ficticia diferente de la inicial. Solo se conserva en memoria durante esta demostración.</p>' + fields(input('newpass', 'Nueva contraseña', '', 'password')) + primary('Cambiar contraseña', () => {
+        if (!v('newpass') || v('newpass') === pass) return tell('Elige una clave diferente.');
+        pass = v('newpass');
+        initial = false;
+        k = 69;
+        render();
+      }));
+    case 69:
+      return box('<p>Horas por día · Matriz semanal ilustrativa</p>' + form([...days, 'Domingo'], 'Guardar distribución semanal', (...a) => {
+        if (a.some(x => !Number.isFinite(+x) || +x < 0 || +x > 24)) return tell('Comprueba las horas de cada día.');
+        planner = a;
+        openCase(route === null ? 71 : routes[route][1][routePos]);
+      }, planner || ['4', '4', '3', '4', '3', '2', '0']));
+    case 71:
+      return box('<h2>' + assigned() + '</h2><p>Carátula · 26001 · Informática · EA Norte</p><p>Horario · ' + esc((slots[person.t === 1 ? 5 : 7] || slots[7]).join(' · ')) + '</p>' + form(['Mensaje de apoyo'], 'Enviar por MS Teams', m => {
+        if (person.t < 2) notify(person.t ? 5 : 7, m);
+        save('Mensaje simulado');
+      }));
+    case 73:
+      return box(interest ? badge(status, 'tag') : primary('Manifestar interés', () => {
+        interest = true;
+        save('Aspirante visible en CU-89');
+      }));
+    case 76:
+      return box(table(['Actividad', 'Estado'], agenda.filter(x => x.ids.includes('26001')).map(x => [esc(x.name), x.state])) + '<p>Directorio EA Norte · ' + names[5] + ' · ' + names[7] + '</p>' + form(['Mensaje al tutor asesor'], 'Simular MS Teams', s => {
+        notify(7, s);
+        save('Mensaje simulado');
+      })) + offer();
+    case 78:
+      return box(table(['Atención recibida', 'Evaluación'], evaluations.map((x, i) => [esc(x), esc(graded[i]) || button('Evaluar', () => pop('Evaluación cualitativa', form(['Comentario de ejemplo'], 'Registrar', s => {
+        graded[i] = s;
+        save('Evaluación registrada');
+      })))])) + surveyForm());
+    case 79:
+      return box(evaluations.some((x, i) => !graded[i]) ? 'Quedan evaluaciones pendientes. ' + go(78, 'Completar evaluaciones') : '<h2>Carnet · 2026 B</h2><p>Ana Ruiz · 26001 · EA Norte</p><svg width="155" height="155" viewBox="-4 -4 33 33"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM23 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM12 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM20 24h1v1h-1zM24 24h1v1h-1z"/></svg><p>QR de demostración sin validez institucional.</p>' + pdf());
+    case 80:
+      return box('<p>Asignación · ' + assigned() + ' · Alerta simulada de riesgo académico</p>' + notifications[8].map(x => '<p>' + esc(x) + '</p>').join('') + primary('Solicitar asesoría', () => {
+        notify(14, 'Solicitud de asesoría de Ana Ruiz');
+        save('Solicitud enviada');
+      }));
+    case 89:
+    case 90:
+      return box(search() + table(['Aspirante', 'Cuenta', 'EA', 'Programa', 'Estado'], interest ? [[person.name, person.id, ea[0], program[0], status]] : []) + (k === 89 ? go(90, 'Ver expediente') : !interest ? 'Se necesita una manifestación de interés en CU-73.' : status === 'Validada/Activa' || status === 'Rechazada' ? esc(status) : '<p>' + esc(docs.join(' · ')) + '</p>' + (!docs.length ? button('Capturar documentos de ejemplo', () => {
+        docs = ['Trayectoria', 'Carta compromiso', 'Solicitud'];
+        status = 'En revisión';
+        save('Expediente en revisión');
+      }) : '') + form([['Dictamen', ['Aprobar', 'Rechazar']], 'Motivo'], 'Notificar dictamen', (x, m) => {
+        if (x === 'Aprobar' && docs.length < 3) return tell('Verifica los tres documentos.');
+        status = x === 'Aprobar' ? 'Validada/Activa' : 'Rechazada';
+        notify(8, status + ' · ' + m);
+        save('Dictamen registrado');
+      })));
+    case 91:
+    case 93:
+    case 97:
+      return box(search() + table(['Persona mentora', 'EA', 'Estado', 'Expediente'], [...(mentor ? [[names[13], ea[0], 'Validada/Activa', k === 91 ? button('Desactivar', () => {
+        mentor = false;
+        save('Historial conservado');
+      }) : 'Trayectoria, carta y solicitud verificadas']] : []), ...(status === 'Validada/Activa' ? [[person.name, ea[0], status, k === 91 ? button('Desactivar', () => {
+        status = 'Inactiva';
+        save();
+      }) : esc(docs.join(' · '))]] : [])]));
+    case 92:
+    case 98:
+    case 100:
+      return box(search() + visitTable(13) + (k === 98 ? go(100, 'Validar asistencia') : ''));
+    case 94:
+    case 95:
+    case 101:
+    case 107:
+    case 111:
+      return box(certificate({
+        94: 13,
+        95: 12,
+        101: 12,
+        107: 13,
+        111: 14
+      }[k]));
+    case 99:
+      return box('<p>' + names[13] + ' · ' + esc(typeof training === 'string' ? training : 'Capacitación.pdf') + '</p>' + (checked ? badge('Verificada', 'tag') : primary('Verificar evidencia', () => {
+        checked = true;
+        save('Evidencia verificada');
+      })));
+    case 103:
+      return box('<p>Expediente de aspirante · Ana Ruiz. La cuenta activa de Sara Cruz permite probar por separado el registro de atenciones.</p>' + (!interest ? 'Primero manifiesta interés desde el perfil de tutorado · CU-73.' : status !== 'Postulada' ? esc(status) : fields(['Trayectoria académica', 'Carta compromiso', 'Formato de solicitud'].map((x, i) => input('doc' + i, x, '', 'file')).join('')) + primary('Enviar expediente', () => {
+        let a = [0, 1, 2].map(i => $('doc' + i).files[0]?.name);
+        if (a.some(x => !x)) return tell('Adjunta los tres documentos.');
+        docs = a;
+        status = 'En revisión';
+        save('En revisión · CU-90');
+      })));
+    case 104:
+      return box(uploads('Evidencia de capacitación', s => {
+        training = s;
+        checked = false;
+        delete issued[13];
+      }) + '<p>' + esc(typeof training === 'string' ? training : 'Capacitación.pdf') + '</p>');
+    case 106:
+      return attend(13);
+    case 110:
+      return attend(14);
+    default:
+      throw Error('CU sin vista ' + k);
+  }
+}
+render();
+
+</script></body></html>

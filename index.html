@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prototipos del Sistema de Tutoría</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            color: #243247;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .contenedor {
+            max-width: 850px;
+            width: 100%;
+            background: white;
+            padding: 50px 35px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .etiqueta {
+            color: #64748b;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 18px 0;
+            color: #17365d;
+        }
+
+        .descripcion {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 650px;
+            margin: 0 auto 35px;
+        }
+
+        .opciones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .tarjeta {
+            border: 1px solid #dce4ee;
+            border-radius: 12px;
+            padding: 28px 22px;
+            text-align: left;
+        }
+
+        .numero {
+            font-size: 13px;
+            font-weight: bold;
+            color: #64748b;
+        }
+
+        h2 {
+            font-size: 19px;
+            line-height: 1.4;
+            color: #17365d;
+            min-height: 55px;
+        }
+
+        .detalle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 65px;
+        }
+
+        .boton {
+            display: block;
+            text-decoration: none;
+            background: #174a7e;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.2s;
+        }
+
+        .boton:hover {
+            background: #0d3155;
+            transform: translateY(-2px);
+        }
+
+        .nota {
+            margin-top: 35px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 650px) {
+            .opciones {
+                grid-template-columns: 1fr;
+            }
+
+            .contenedor {
+                padding: 35px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <div class="etiqueta">
+            Presentación de prototipos
+        </div>
+
+        <h1>Propuesta de Sistema de Tutoría</h1>
+
+        <p class="descripcion">
+            Seleccione una de las siguientes versiones para revisar
+            la propuesta de funcionamiento del sistema y conocer
+            sus características.
+        </p>
+
+        <section class="opciones">
+
+            <article class="tarjeta">
+
+                <div class="numero">VERSIÓN 01</div>
+
+                <h2>Historias de Usuario y Casos de Uso</h2>
+
+                <p class="detalle">
+                    Prototipo que integra las historias de usuario
+                    y los casos de uso para presentar una visión
+                    conjunta de la propuesta.
+                </p>
+
+                <a class="boton" href="version-combinada/index.html">
+                    Revisar versión combinada
+                </a>
+
+            </article>
+
+            <article class="tarjeta">
+
+                <div class="numero">VERSIÓN 02</div>
+
+                <h2>Historias de Usuario</h2>
+
+                <p class="detalle">
+                    Prototipo elaborado exclusivamente a partir
+                    de las historias de usuario.
+                </p>
+
+                <a class="boton" href="version-historias/index.html">
+                    Revisar versión de historias
+                </a>
+
+            </article>
+
+        </section>
+
+        <div class="nota">
+            Prototipos de revisión y validación funcional.
+        </div>
+
+    </main>
+
+</body>
+</html>
